@@ -40,32 +40,32 @@ h1{font-size:76px;font-weight:500;letter-spacing:-3px;margin:12px 0}.lead{font-s
 <div><h3 id="tHead">0 Tickets · Newest</h3><div id="ticketList"><p style="color:#777">No tickets yet.<br>Raise a ticket from the Assistant and it will show up here.</p></div></div><div id="ticketDetail"><h3>No ticket selected</h3><p style="color:#777">When a ticket is raised, its conversation will appear here.</p></div><div id="ticketMeta"><h3>Details</h3><p style="color:#777">Ticket details and status timeline will appear after a ticket is raised.</p></div></div></section>
 </main>
 <script>
-function show(id){assistant.classList.toggle('hidden',id!=='assistant');tickets.classList.toggle('hidden',id!=='tickets');tabA.classList.toggle('on',id==='assistant');tabT.classList.toggle('on',id==='tickets')}
-document.querySelectorAll('.pill').forEach(e=>e.onclick=()=>{let p=e.parentElement;p.querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));e.classList.add('on')});
-function add(t,u){let d=document.createElement('div');d.className='bubble'+(u?' user':'');d.textContent=t;chatlog.appendChild(d);chatlog.scrollTop=99999}
+function show(id){document.getElementById('assistant').classList.toggle('hidden',id!=='assistant');document.getElementById('tickets').classList.toggle('hidden',id!=='tickets');document.getElementById('tabA').classList.toggle('on',id==='assistant');document.getElementById('tabT').classList.toggle('on',id==='tickets')}
+document.querySelectorAll('.pill').forEach(e=>e.addEventListener('click',()=>{let p=e.parentElement;p.querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));e.classList.add('on')}));
+function add(t,u){let d=document.createElement('div');d.className='bubble'+(u?' user':'');d.textContent=t;document.getElementById('chatlog').appendChild(d);document.getElementById('chatlog').scrollTop=99999}
 function reply(q){q=q.toLowerCase();
 if(q.includes('login')||q.includes('password')){let id=raiseTicket('Login Issue','OTP not coming','High','IT Support','In Progress');return 'Try reset password. If OTP still does not come, I raised ticket '+id+' — High, IT Support, In Progress. Tap My Tickets.'}
 if(q.includes('crash')){let id=raiseTicket('App Crash','Crashes on dashboard','Emergency','Dev Team','Open');return 'Ticket '+id+' raised for Dev Team, Emergency, Open.'}
 if(q.includes('payment')){let id=raiseTicket('Payment Error','Payment failed','High','Payment Team','Open');return 'Ticket '+id+' raised for Payment Team. Do not pay again until we confirm.'}
 if(q.includes('slow')){let id=raiseTicket('Slow / Loading','Page slow','Medium','Performance Team','Open');return 'Ticket '+id+' raised for Performance Team.'}
-if(q.includes('track')||q.includes('check')){return tickets.length?('Your latest ticket '+tickets[0].id+' is '+tickets[0].status+'. Tap My Tickets.'):'No tickets yet. Tell me your error and I will raise one.'}
+if(q.includes('track')||q.includes('check')){return myTickets.length?('Your latest ticket '+myTickets[0].id+' is '+myTickets[0].status+'. Tap My Tickets.'):'No tickets yet. Tell me your error and I will raise one.'}
 let id=raiseTicket('Other Error',q,'Medium','IT Support','Open');return 'Ticket '+id+' raised and assigned by priority. Check My Tickets.'}
 function askBot(q){show('assistant');add(q,1);setTimeout(()=>add(reply(q)),450)}
 function sendBot(){let i=document.getElementById('chatinput');if(i.value.trim()){askBot(i.value);i.value=''}}
 
-let tickets=JSON.parse(localStorage.getItem('qqTickets')||'[]');
-function saveTickets(){localStorage.setItem('qqTickets',JSON.stringify(tickets));renderTickets()}
-function raiseTicket(type,desc,pri,team,status){let id='#QC-'+(1043+tickets.length);tickets.unshift({type,desc,pri,team,status,id});saveTickets();return id}
+let myTickets=JSON.parse(localStorage.getItem('qqTickets')||'[]');
+function saveTickets(){localStorage.setItem('qqTickets',JSON.stringify(myTickets));renderTickets()}
+function raiseTicket(type,desc,pri,team,status){let id='#QC-'+(1043+myTickets.length);myTickets.unshift({type,desc,pri,team,status,id});saveTickets();return id}
 function renderTickets(){
- cTotal.textContent=tickets.length;cOpen.textContent=tickets.filter(t=>t.status=='Open').length;cProg.textContent=tickets.filter(t=>t.status=='In Progress').length;cRes.textContent=tickets.filter(t=>t.status=='Resolved').length;
- tHead.textContent=tickets.length+' Tickets · Newest';
- if(!tickets.length){ticketList.innerHTML='<p style="color:#777">No tickets yet.<br>Raise a ticket from the Assistant and it will show up here.</p>';ticketDetail.innerHTML='<h3>No ticket selected</h3><p style="color:#777">When a ticket is raised, its conversation will appear here.</p>';ticketMeta.innerHTML='<h3>Details</h3><p style="color:#777">Ticket details and status timeline will appear after a ticket is raised.</p>';return}
- ticketList.innerHTML=tickets.map((t,i)=>`<div class="row ${i==0?'on':''}" onclick="selectTicket(${i})"><b>${t.type}</b><br>${t.desc} <span class="badge">${t.status}</span></div>`).join('');
+ document.getElementById('cTotal').textContent=myTickets.length;document.getElementById('cOpen').textContent=myTickets.filter(t=>t.status=='Open').length;document.getElementById('cProg').textContent=myTickets.filter(t=>t.status=='In Progress').length;document.getElementById('cRes').textContent=myTickets.filter(t=>t.status=='Resolved').length;
+ document.getElementById('tHead').textContent=myTickets.length+' Tickets · Newest';
+ if(!myTickets.length){document.getElementById('ticketList').innerHTML='<p style="color:#777">No tickets yet.<br>Raise a ticket from the Assistant and it will show up here.</p>';document.getElementById('ticketDetail').innerHTML='<h3>No ticket selected</h3><p style="color:#777">When a ticket is raised, its conversation will appear here.</p>';document.getElementById('ticketMeta').innerHTML='<h3>Details</h3><p style="color:#777">Ticket details and status timeline will appear after a ticket is raised.</p>';return}
+ document.getElementById('ticketList').innerHTML=myTickets.map((t,i)=>`<div class="row ${i==0?'on':''}" onclick="selectTicket(${i})"><b>${t.type}</b><br>${t.desc} <span class="badge">${t.status}</span></div>`).join('');
  selectTicket(0);
 }
-function selectTicket(i){let t=tickets[i];if(!t)return;document.querySelectorAll('#ticketList .row').forEach((r,j)=>r.classList.toggle('on',j==i));
- ticketDetail.innerHTML=`<h3>${t.type}</h3><div class="msg">${t.desc}</div><div class="msg me">Ticket created and assigned to ${t.team}. We are checking it now.</div><div class="msg me">Status updated: ${t.status}.</div><button class="pill" onclick="show('assistant')">Ask Assistant</button>`;
- ticketMeta.innerHTML=`<h3>Details</h3><p>Ticket: <b>${t.id}</b><br>Priority: <b>${t.pri}</b><br>Status: <b>${t.status}</b><br>Team: ${t.team}</p><h4>Status Timeline</h4><div class="timeline"><div><span class="dot">●</span> Ticket raised</div><div><span class="dot">●</span> Assigned to team</div><div>${t.status=='In Progress'||t.status=='Resolved'?'<span class="dot">●</span>':'○'} In Progress</div><div>${t.status=='Resolved'?'<span class="dot">●</span>':'○'} Resolved / Completed</div></div><h4>Links</h4><p>Customer reports<br>Side conversations +</p>`;
+function selectTicket(i){let t=myTickets[i];if(!t)return;document.querySelectorAll('#ticketList .row').forEach((r,j)=>r.classList.toggle('on',j==i));
+ document.getElementById('ticketDetail').innerHTML=`<h3>${t.type}</h3><div class="msg">${t.desc}</div><div class="msg me">Ticket created and assigned to ${t.team}. We are checking it now.</div><div class="msg me">Status updated: ${t.status}.</div><button class="pill" onclick="show('assistant')">Ask Assistant</button>`;
+ document.getElementById('ticketMeta').innerHTML=`<h3>Details</h3><p>Ticket: <b>${t.id}</b><br>Priority: <b>${t.pri}</b><br>Status: <b>${t.status}</b><br>Team: ${t.team}</p><h4>Status Timeline</h4><div class="timeline"><div><span class="dot">●</span> Ticket raised</div><div><span class="dot">●</span> Assigned to team</div><div>${t.status=='In Progress'||t.status=='Resolved'?'<span class="dot">●</span>':'○'} In Progress</div><div>${t.status=='Resolved'?'<span class="dot">●</span>':'○'} Resolved / Completed</div></div><h4>Links</h4><p>Customer reports<br>Side conversations +</p>`;
 }
 function channel(c,el){document.querySelectorAll('.pill').forEach(x=>{});if(c=='whatsapp'){window.open('https://wa.me/?text='+encodeURIComponent('Hi Quick QR Support, I need help with a software error.'),'_blank')} }
 renderTickets();
