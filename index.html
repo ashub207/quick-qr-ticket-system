@@ -22,7 +22,7 @@ h1{font-size:76px;font-weight:500;letter-spacing:-3px;margin:12px 0}.lead{font-s
 <header><div class="logo">Quick QR Ticket System</div><div class="tabs"><button id="tabA" class="on" onclick="show('assistant')">Assistant</button><button id="tabT" onclick="show('tickets')">My Tickets — Check Status</button></div></header>
 <main class="wrap">
 <section id="assistant" class="meet"><div><small>■ LIVE DEMO</small><h1>Meet Quick QR Assistant</h1><p class="lead">Pick an option, then ask anything to see how it handles a real support conversation for product / software errors.</p>
-<p><b>CHANNEL</b><br><span class="pill on">Chat</span><span class="pill">WhatsApp</span></p>
+<p><b>CHANNEL</b><br><span class="pill on" onclick="channel('chat',this)">Chat</span><span class="pill" onclick="channel('whatsapp',this)">WhatsApp</span></p>
 <p><b>ERROR TYPE</b><br><span class="pill on">Login Issue</span><span class="pill">App Crash</span><span class="pill">Payment Error</span><span class="pill">Slow / Loading</span><span class="pill">Data / Sync</span><span class="pill">Other Error</span></p>
 <p><b>TRY ASKING</b></p>
 <div class="ask" onclick="askBot('I cannot login')"><span>“I cannot login”</span><span>→</span></div>
@@ -36,24 +36,32 @@ h1{font-size:76px;font-weight:500;letter-spacing:-3px;margin:12px 0}.lead{font-s
 <div class="chatinput"><input id="chatinput" placeholder="Ask a question..." onkeydown="if(event.key==='Enter')sendBot()"><button class="send" onclick="sendBot()">↑</button></div></div></section>
 
 <section id="tickets" class="hidden"><h1 style="font-size:48px">My Tickets</h1><p class="lead">Check your tickets — Open, In Progress, Resolved or Completed.</p>
-<div class="inbox"><div><h3>Inbox</h3><div class="row on">Your Tickets <span class="badge">4</span></div><div class="row">Open <span class="badge">2</span></div><div class="row">In Progress <span class="badge">1</span></div><div class="row">Resolved <span class="badge">1</span></div><h4>Teams</h4><div class="row">IT Support</div><div class="row">Dev Team</div><div class="row">Payment Team</div></div>
-<div><h3>4 Tickets · Newest</h3>
-<div class="row on" onclick="ticket('Login Issue','#QC-1042','High','In Progress','IT Support')"><b>Login Issue</b><br>OTP not coming <span class="badge">In Progress</span></div>
-<div class="row" onclick="ticket('App Crash','#QC-1041','Emergency','Open','Dev Team')"><b>App Crash</b><br>Crashes on dashboard <span class="badge">Open</span></div>
-<div class="row" onclick="ticket('Payment Error','#QC-1040','High','Open','Payment Team')"><b>Payment Error</b><br>Payment failed <span class="badge">Open</span></div>
-<div class="row" onclick="ticket('Slow / Loading','#QC-1038','Medium','Resolved','Performance Team')"><b>Slow / Loading</b><br>Page slow <span class="badge">Resolved</span></div></div>
-<div><h3 id="tTitle">Login Issue</h3><div class="msg">I cannot login, OTP is not coming.</div><div class="msg me">Ticket created and assigned to IT Support. We are checking it now.</div><div class="msg me">Status updated: In Progress.</div>
-<button class="pill" onclick="askBot('Track my ticket');show('assistant')">Ask Assistant</button></div>
-<div><h3>Details</h3><p>Ticket: <b id="tId">#QC-1042</b><br>Priority: <b id="tPri">High</b><br>Status: <b id="tStatus">In Progress</b><br>Team: <span id="tTeam">IT Support</span></p>
-<h4>Status Timeline</h4><div class="timeline"><div><span class="dot">●</span> Ticket raised</div><div><span class="dot">●</span> Assigned to team</div><div><span class="dot">●</span> In Progress</div><div>○ Resolved / Completed</div></div>
-<h4>Links</h4><p>Customer reports<br>Side conversations +</p></div></div></section>
+<div class="inbox"><div><h3>Inbox</h3><div class="row on">Your Tickets <span class="badge" id="cTotal">0</span></div><div class="row">Open <span class="badge" id="cOpen">0</span></div><div class="row">In Progress <span class="badge" id="cProg">0</span></div><div class="row">Resolved <span class="badge" id="cRes">0</span></div><h4>Teams</h4><div class="row">IT Support</div><div class="row">Dev Team</div><div class="row">Payment Team</div></div>
+<div><h3 id="tHead">0 Tickets · Newest</h3><div id="ticketList"><p style="color:#777">No tickets yet.<br>Raise a ticket from the Assistant and it will show up here.</p></div></div><div id="ticketDetail"><h3>No ticket selected</h3><p style="color:#777">When a ticket is raised, its conversation will appear here.</p></div><div id="ticketMeta"><h3>Details</h3><p style="color:#777">Ticket details and status timeline will appear after a ticket is raised.</p></div></div></section>
 </main>
 <script>
 function show(id){assistant.classList.toggle('hidden',id!=='assistant');tickets.classList.toggle('hidden',id!=='tickets');tabA.classList.toggle('on',id==='assistant');tabT.classList.toggle('on',id==='tickets')}
 document.querySelectorAll('.pill').forEach(e=>e.onclick=()=>{let p=e.parentElement;p.querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));e.classList.add('on')});
 function add(t,u){let d=document.createElement('div');d.className='bubble'+(u?' user':'');d.textContent=t;chatlog.appendChild(d);chatlog.scrollTop=99999}
-function reply(q){q=q.toLowerCase();if(q.includes('login')||q.includes('password'))return 'Try reset password from the login page. If OTP still does not come, I raised ticket #QC-1042 — High priority, IT Support, In Progress. Tap My Tickets to check.';if(q.includes('crash'))return 'Sorry — ticket #QC-1041 raised for Dev Team, Emergency priority, Open. Please share a screenshot.';if(q.includes('payment'))return 'Ticket #QC-1040 raised for Payment Team. Please do not pay again until we confirm.';if(q.includes('track')||q.includes('check'))return 'Your latest ticket #QC-1042 is In Progress. Tap My Tickets above to see full status.';if(q.includes('slow'))return 'Slow loading ticket is Resolved. Please refresh and check.';return 'Got it — I raised a ticket for this error and assigned it by priority. Check it in My Tickets.'}
+function reply(q){q=q.toLowerCase();if(q.includes('login')||q.includes('password'))let id=raiseTicket('Login Issue','OTP not coming','High','IT Support','In Progress');return 'Try reset password from the login page. If OTP still does not come, I raised ticket '+id+' — High priority, IT Support, In Progress. Tap My Tickets to check.';if(q.includes('crash'))let id=raiseTicket('App Crash','Crashes on dashboard','Emergency','Dev Team','Open');return 'Sorry — ticket '+id+' raised for Dev Team, Emergency priority, Open. Please share a screenshot.';if(q.includes('payment'))let id=raiseTicket('Payment Error','Payment failed','High','Payment Team','Open');return 'Ticket '+id+' raised for Payment Team. Please do not pay again until we confirm.';if(q.includes('track')||q.includes('check'))return 'Your latest ticket #QC-1042 is In Progress. Tap My Tickets above to see full status.';if(q.includes('slow'))return 'Slow loading ticket is Resolved. Please refresh and check.';return 'Got it — I raised a ticket for this error and assigned it by priority. Check it in My Tickets.'}
 function askBot(q){show('assistant');add(q,1);setTimeout(()=>add(reply(q)),450)}
 function sendBot(){let i=document.getElementById('chatinput');if(i.value.trim()){askBot(i.value);i.value=''}}
+
+let tickets=JSON.parse(localStorage.getItem('qqTickets')||'[]');
+function saveTickets(){localStorage.setItem('qqTickets',JSON.stringify(tickets));renderTickets()}
+function raiseTicket(type,desc,pri,team,status){let id='#QC-'+(1043+tickets.length);tickets.unshift({type,desc,pri,team,status,id});saveTickets();return id}
+function renderTickets(){
+ cTotal.textContent=tickets.length;cOpen.textContent=tickets.filter(t=>t.status=='Open').length;cProg.textContent=tickets.filter(t=>t.status=='In Progress').length;cRes.textContent=tickets.filter(t=>t.status=='Resolved').length;
+ tHead.textContent=tickets.length+' Tickets · Newest';
+ if(!tickets.length){ticketList.innerHTML='<p style="color:#777">No tickets yet.<br>Raise a ticket from the Assistant and it will show up here.</p>';ticketDetail.innerHTML='<h3>No ticket selected</h3><p style="color:#777">When a ticket is raised, its conversation will appear here.</p>';ticketMeta.innerHTML='<h3>Details</h3><p style="color:#777">Ticket details and status timeline will appear after a ticket is raised.</p>';return}
+ ticketList.innerHTML=tickets.map((t,i)=>`<div class="row ${i==0?'on':''}" onclick="selectTicket(${i})"><b>${t.type}</b><br>${t.desc} <span class="badge">${t.status}</span></div>`).join('');
+ selectTicket(0);
+}
+function selectTicket(i){let t=tickets[i];if(!t)return;document.querySelectorAll('#ticketList .row').forEach((r,j)=>r.classList.toggle('on',j==i));
+ ticketDetail.innerHTML=`<h3>${t.type}</h3><div class="msg">${t.desc}</div><div class="msg me">Ticket created and assigned to ${t.team}. We are checking it now.</div><div class="msg me">Status updated: ${t.status}.</div><button class="pill" onclick="show('assistant')">Ask Assistant</button>`;
+ ticketMeta.innerHTML=`<h3>Details</h3><p>Ticket: <b>${t.id}</b><br>Priority: <b>${t.pri}</b><br>Status: <b>${t.status}</b><br>Team: ${t.team}</p><h4>Status Timeline</h4><div class="timeline"><div><span class="dot">●</span> Ticket raised</div><div><span class="dot">●</span> Assigned to team</div><div>${t.status=='In Progress'||t.status=='Resolved'?'<span class="dot">●</span>':'○'} In Progress</div><div>${t.status=='Resolved'?'<span class="dot">●</span>':'○'} Resolved / Completed</div></div><h4>Links</h4><p>Customer reports<br>Side conversations +</p>`;
+}
+function channel(c,el){document.querySelectorAll('.pill').forEach(x=>{});if(c=='whatsapp'){window.open('https://wa.me/?text='+encodeURIComponent('Hi Quick QR Support, I need help with a software error.'),'_blank')} }
+renderTickets();
 function ticket(t,id,p,s,team){tTitle.textContent=t;tId.textContent=id;tPri.textContent=p;tStatus.textContent=s;tTeam.textContent=team;document.querySelectorAll('#tickets .row').forEach(r=>r.classList.remove('on'));event.currentTarget.classList.add('on')}
 </script></body></html>
