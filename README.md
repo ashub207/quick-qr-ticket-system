@@ -26,7 +26,7 @@ QR Code ─► Power Apps Canvas App ─► SharePoint: QuickQRComplaints
 ```
 
 ## Live links
-- Web demo: https://ashub207.github.io/quick-qr-complaint-system/
+- Web demo: https://ashub207.github.io/quick-qr-ticket-system/
 - Power Apps: https://apps.powerapps.com/play/e/default-1cdf34f3-08f9-43eb-9d4f-2ba4a1d20a6f/a/ee42eb4c-8e41-4906-8fac-34cec59346d7?tenantId=1cdf34f3-08f9-43eb-9d4f-2ba4a1d20a6f
 
 ## Setup
