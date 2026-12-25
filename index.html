@@ -1,74 +1,59 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quick QR Ticket System</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#111;background:#faf7f2}
-header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e7e2da;padding:14px 28px;display:flex;justify-content:space-between;align-items:center;z-index:10}
-.logo{font-weight:800;font-size:20px}.nav a{color:#111;text-decoration:none;margin:0 14px}.btn{background:#111;color:#fff;border:0;border-radius:30px;padding:11px 20px;cursor:pointer}
-.wrap{max-width:1240px;margin:auto;padding:28px 20px 70px}
-.meet{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;background:linear-gradient(120deg,#fff6f6,#ffe0e4);border-radius:26px;padding:48px}
-.meet h1{font-size:72px;font-weight:500;margin:10px 0;letter-spacing:-2px}.meet p{font-size:20px;color:#444;line-height:1.5}
-.pill{display:inline-block;background:#fff;border:1px solid #d8d8d8;border-radius:30px;padding:9px 16px;margin:5px;cursor:pointer}.pill.on{border-color:#111}
-.ask{border-top:1px solid #e3cdd1;padding:17px 0;display:flex;justify-content:space-between;cursor:pointer}
-.chat{background:#111;color:#fff;border-radius:22px;padding:22px;min-height:520px;display:flex;flex-direction:column}
-.bubble{background:#262626;padding:16px;border-radius:18px;margin:10px 0;line-height:1.55}.bubble.user{background:#3b3b3b;margin-left:70px}
-.chatinput{margin-top:auto;display:flex;gap:10px}.chatinput input{flex:1;background:#1d1d1d;border:1px solid #333;color:#fff;border-radius:14px;padding:14px}
-.section{margin-top:56px}.section h2{font-size:40px;font-weight:600;margin:0 0 8px}.sub{color:#666}
-.inbox{display:grid;grid-template-columns:220px 280px 1fr 280px;background:#fff;border:1px solid #e7e2da;border-radius:20px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.06)}
-.inbox>div{padding:18px;border-right:1px solid #eee}.row{padding:10px;border-radius:10px;margin:4px 0}.row.on{background:#eef2ff}
-.badge{float:right;background:#eef2ff;color:#3457d5;border-radius:20px;padding:2px 9px;font-size:12px}
-.msg{background:#f3f4f6;padding:13px;border-radius:16px;margin:12px 0;max-width:78%}.msg.me{background:#dbeafe;margin-left:auto}
-.flow{display:flex;gap:20px;overflow:auto;padding:28px;background:#f4f4f2;background-image:radial-gradient(#ddd 1px,transparent 1px);background-size:18px 18px;border-radius:20px}
-.node{min-width:285px;background:#fff;border-radius:16px;padding:20px;box-shadow:0 10px 26px rgba(0,0,0,.07)}.step{background:#f3f4f6;border-radius:12px;padding:14px;margin:10px 0}.press{background:#eef2ff;color:#3457d5;border-radius:10px;padding:10px;margin:8px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.card{background:#fff;border:1px solid #e7e2da;border-radius:20px;padding:24px}
-.linkrow{display:flex;justify-content:space-between;border:1px solid #eee;border-radius:12px;padding:14px;margin:10px 0}.avatar{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:700;margin-right:10px}
-.cat{display:inline-block;border:1px solid #ddd;border-radius:14px;padding:14px 18px;margin:6px;cursor:pointer;background:#fff}.cat.on{background:#111;color:#fff}
-input,textarea,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin:7px 0 15px;font:inherit}
-footer{color:#777;text-align:center;padding:30px}
-@media(max-width:950px){.meet,.grid,.inbox{grid-template-columns:1fr}.meet h1{font-size:44px}.nav{display:none}}
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quick QR Ticket System</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111;background:#fff7f7}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 30px;background:#fff;border-bottom:1px solid #f0dede}
+.logo{font-weight:800}.tabs button{border:1px solid #ddd;background:#fff;border-radius:30px;padding:10px 18px;margin:4px;cursor:pointer}.tabs button.on{background:#111;color:#fff}
+.wrap{max-width:1240px;margin:auto;padding:34px 22px}
+.meet{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;background:linear-gradient(120deg,#fff8f8,#ffdfe4);border-radius:26px;padding:50px}
+h1{font-size:76px;font-weight:500;letter-spacing:-3px;margin:12px 0}.lead{font-size:21px;color:#555;line-height:1.55}
+.pill{display:inline-block;background:#fff;border:1px solid #d9d9d9;border-radius:30px;padding:10px 17px;margin:5px;cursor:pointer}.pill.on{border-color:#111;font-weight:600}
+.ask{border-top:1px solid #e8ccd1;padding:18px 0;display:flex;justify-content:space-between;cursor:pointer;font-size:17px}
+.chat{background:#101010;color:#fff;border-radius:24px;padding:24px;min-height:620px;display:flex;flex-direction:column;box-shadow:0 24px 50px rgba(0,0,0,.18)}
+.chatlog{flex:1;overflow:auto}.bubble{background:#262626;border-radius:18px;padding:17px;margin:12px 0;line-height:1.6}.bubble.user{background:#333;margin-left:80px}
+.suggest{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.suggest button{background:#222;color:#fff;border:1px solid #444;border-radius:20px;padding:8px 12px;cursor:pointer}
+.chatinput{display:flex;gap:10px;border:1px solid #333;border-radius:16px;padding:10px}.chatinput input{flex:1;background:none;border:0;color:#fff;font-size:16px;outline:0}.send{background:#444;color:#fff;border:0;width:42px;height:42px;border-radius:50%;cursor:pointer}
+.hidden{display:none}
+.inbox{display:grid;grid-template-columns:230px 300px 1fr 280px;background:#fff;border:1px solid #eadede;border-radius:22px;overflow:hidden;min-height:620px}
+.inbox>div{padding:20px;border-right:1px solid #f0e6e6}.row{padding:11px;border-radius:11px;margin:5px 0;cursor:pointer}.row.on{background:#eef2ff}
+.badge{float:right;background:#eef2ff;color:#3457d5;border-radius:20px;padding:2px 10px;font-size:12px}
+.msg{background:#f3f4f6;padding:14px;border-radius:16px;margin:12px 0;max-width:80%}.msg.me{background:#dbeafe;margin-left:auto}
+.timeline{border-left:3px solid #e5e7eb;padding-left:18px}.timeline div{margin:16px 0}.dot{color:#12b76a}
+@media(max-width:950px){.meet,.inbox{grid-template-columns:1fr}h1{font-size:48px}.meet{padding:28px}}
 </style></head><body>
-<header><div class="logo">Quick QR Ticket System</div><nav class="nav"><a href="#assistant">Assistant</a><a href="#inbox">Help Desk</a><a href="#workflow">Workflow</a><a href="#raise">Raise Ticket</a></nav><button class="btn" onclick="document.getElementById('raise').scrollIntoView()">+ Add Ticket</button></header>
+<header><div class="logo">Quick QR Ticket System</div><div class="tabs"><button id="tabA" class="on" onclick="show('assistant')">Assistant</button><button id="tabT" onclick="show('tickets')">My Tickets — Check Status</button></div></header>
 <main class="wrap">
-<section class="meet" id="assistant"><div><small>■ LIVE DEMO</small><h1>Meet Quick QR Assistant</h1><p>When a user faces a product or software error, they scan the QR code, chat with the assistant, and raise a ticket to get it resolved.</p>
-<p><b>CHANNEL</b><br><span class="pill on">Chat</span><span class="pill">WhatsApp</span><span class="pill">Email</span><span class="pill">QR Code</span></p>
+<section id="assistant" class="meet"><div><small>■ LIVE DEMO</small><h1>Meet Quick QR Assistant</h1><p class="lead">Pick an option, then ask anything to see how it handles a real support conversation for product / software errors.</p>
+<p><b>CHANNEL</b><br><span class="pill on">Chat</span><span class="pill">WhatsApp</span></p>
 <p><b>ERROR TYPE</b><br><span class="pill on">Login Issue</span><span class="pill">App Crash</span><span class="pill">Payment Error</span><span class="pill">Slow / Loading</span><span class="pill">Data / Sync</span><span class="pill">Other Error</span></p>
-<p><b>TRY ASKING</b></p><div class="ask" onclick="askBot('I cannot login')"><span>“I cannot login”</span><span>→</span></div><div class="ask" onclick="askBot('App is crashing')"><span>“App is crashing”</span><span>→</span></div><div class="ask" onclick="askBot('I forgot my password')"><span>“I've forgotten my password”</span><span>→</span></div><div class="ask" onclick="askBot('Track my ticket')"><span>“Track my ticket”</span><span>→</span></div></div>
-<div class="chat"><b>Quick QR Assistant</b><div id="chatlog"><div class="bubble">Hi! I'm your AI support agent.<br><br>Tell me your product/software error — login, app crash, payment, slow loading — and I'll help resolve it or raise a ticket to the right team.</div></div>
-<div class="chatinput"><input id="chatinput" placeholder="Ask a question..." onkeydown="if(event.key==='Enter')sendBot()"><button class="btn" style="background:#fff;color:#111" onclick="sendBot()">↑</button></div></div></section>
+<p><b>TRY ASKING</b></p>
+<div class="ask" onclick="askBot('I cannot login')"><span>“I cannot login”</span><span>→</span></div>
+<div class="ask" onclick="askBot('App is crashing')"><span>“App is crashing”</span><span>→</span></div>
+<div class="ask" onclick="askBot('Payment failed')"><span>“Payment failed”</span><span>→</span></div>
+<div class="ask" onclick="askBot('I forgot my password')"><span>“I've forgotten my password”</span><span>→</span></div>
+<div class="ask" onclick="show('tickets')"><span>“Check my tickets”</span><span>→</span></div></div>
+<div class="chat"><div style="display:flex;justify-content:space-between"><b>Quick QR Assistant</b><span>↻</span></div>
+<div class="chatlog" id="chatlog"><div class="bubble">Hi! I'm Quick QR Assistant.<br><br>For this demo, I'm acting as the AI agent for <b>Quick QR Ticket System</b>. Tell me your error, or use one of the suggestions below.</div><small style="color:#999">Quick QR Assistant · Just now</small></div>
+<div class="suggest"><button onclick="askBot('I cannot login')">I cannot login</button><button onclick="askBot('App is crashing')">App is crashing</button><button onclick="askBot('Track my ticket')">Track my ticket</button></div>
+<div class="chatinput"><input id="chatinput" placeholder="Ask a question..." onkeydown="if(event.key==='Enter')sendBot()"><button class="send" onclick="sendBot()">↑</button></div></div></section>
 
-<section class="section" id="inbox"><h2>Help Desk Inbox</h2><p class="sub">Backend dashboard — every ticket, priority / emergency, assigned team and status in one place.</p>
-<div class="inbox"><div><h3>Inbox</h3><div class="row on">Your Inbox <span class="badge">7</span></div><div class="row">Mentions <span class="badge">5</span></div><div class="row">Created by you <span class="badge">12</span></div><div class="row">All <span class="badge">91</span></div><div class="row">Unassigned <span class="badge">8</span></div><div class="row">Dashboard</div><h4>Teams</h4><div class="row">IT Support</div><div class="row">Dev Team</div><div class="row">Performance</div><h4>Views</h4><div class="row">Emergency</div><div class="row">Waiting premium</div><div class="row">Social queries</div></div>
-<div><h3>6 Open · Newest</h3><div class="row on"><b>Michael</b><br>API implementation issue…</div><div class="row"><b>Erin · PaySphere</b><br>Login issue <span class="badge">Open</span></div><div class="row"><b>Maria · Huna</b><br>App crash <span class="badge">Open</span></div><div class="row"><b>Juan · FirstOrder</b><br>Payment error <span class="badge">Open</span></div><div class="row"><b>Steff · FlowFX</b><br>Slow loading <span class="badge">Open</span></div></div>
-<div><h3>Michael — Issue with the API</h3><div class="msg">Hi, I've been having issues with the API implementation. It shows error 500 on login.</div><div class="msg me">Hi Michael! Happy to help. Ticket created, priority High, assigned to Dev Team.</div><div class="msg">Thanks, please update me here.</div><div class="msg me">Sure — status is In Progress. You'll know when it's Resolved / Completed.</div><button class="btn">Reply</button> <button class="pill">Use macro</button> <button class="pill">Ask AI Copilot</button></div>
-<div><h3>Details</h3><p>Assignee: Ellen Edwards<br>Team: FastTrack<br>Priority: <b>High</b><br>Status: In Progress<br>Ticket: #139018</p><h4>Links</h4><p>Tracker ticket +<br>Back-office tickets +<br>Side conversations +</p><h4>Customer reports</h4><p>James · Open<br>Erin · Open<br>Maria · Open<br>Juan · Open<br>Steff · Open</p></div></div></section>
-
-<section class="section" id="workflow"><h2>Support Workflow</h2><p class="sub">Power Apps + Power Automate workflow, like a call/chat flow.</p>
-<div class="flow"><div class="node"><small>START</small><h3>When a user scans QR / calls / chats</h3><p>Audience: Users</p></div>
-<div class="node"><h3>A. Welcome</h3><div class="step">Thanks for contacting support. Please choose an option:</div><div class="press">Talk to support <b>PRESS 1</b></div><div class="press">For sales inquiries <b>PRESS 2</b></div><p>+ Add step</p></div>
-<div class="node"><h3>A. Support</h3><div class="step">Route to support team</div><div class="step">If emergency → escalate priority</div><div class="step">Ask error details / screenshot</div><div class="step">Create ticket in SharePoint, notify team</div></div>
-<div class="node"><h3>B. Sales</h3><div class="step">Route to sales</div><div class="step">Ask requirement</div><div class="step">Create lead / ticket</div></div>
-<div class="node"><h3>Resolve</h3><div class="step">Open → In Progress</div><div class="step">Resolved / Completed</div><div class="step">Notify user</div></div></div></section>
-
-<section class="section grid"><div class="card"><h3>Links · 5 Customer reports</h3>
-<div class="linkrow"><span><span class="avatar" style="background:#f5b301">J</span>James</span><span class="badge">Open</span></div>
-<div class="linkrow"><span><span class="avatar" style="background:#12b5a5">E</span>Erin · PaySphere</span><span class="badge">Open</span></div>
-<div class="linkrow"><span><span class="avatar" style="background:#8b8cf9">M</span>Maria · Huna</span><span class="badge">Open</span></div>
-<div class="linkrow"><span><span class="avatar" style="background:#f5b301">J</span>Juan · FirstOrder</span><span class="badge">Open</span></div>
-<div class="linkrow"><span><span class="avatar" style="background:#e88">S</span>Steff · FlowFX</span><span class="badge">Open</span></div>
-<button class="pill">See all</button><button class="pill">Reply all</button><p>↗ Side conversations +</p></div>
-<div class="card"><h3>Actions</h3><input placeholder="Search actions"><div class="row">Compose a reply</div><div class="row">Compose a note</div><div class="row">Use macro</div><div class="row">Ask AI Copilot</div><div class="row">Browse Knowledge</div><div class="row">Insert emoji</div></div></section>
-
-<section class="section card" id="raise"><h2>Raise a Ticket</h2><p class="sub">1. What error are you facing?</p>
-<div id="cats"><span class="cat on">Login Issue</span><span class="cat">App Crash</span><span class="cat">Slow / Loading</span><span class="cat">Payment Error</span><span class="cat">Data / Sync</span><span class="cat">Other Error</span></div>
-<label>Description<textarea placeholder="e.g. Login failing, showing error 500"></textarea></label>
-<label>Photo / Screenshot<input type="file" accept="image/*"></label>
-<label>Your name<input placeholder="Your name"></label>
-<label>Urgency<select><option>Normal</option><option>High — blocking work</option><option>Emergency</option><option>Low</option></select></label>
-<button class="btn" onclick="alert('Ticket raised! Status: Open. Team assigned by priority.')">Send Ticket</button></section>
-</main><footer>Quick QR Ticket System · Power Apps · Power Automate · SharePoint · Ashish Baratam</footer>
+<section id="tickets" class="hidden"><h1 style="font-size:48px">My Tickets</h1><p class="lead">Check your tickets — Open, In Progress, Resolved or Completed.</p>
+<div class="inbox"><div><h3>Inbox</h3><div class="row on">Your Tickets <span class="badge">4</span></div><div class="row">Open <span class="badge">2</span></div><div class="row">In Progress <span class="badge">1</span></div><div class="row">Resolved <span class="badge">1</span></div><h4>Teams</h4><div class="row">IT Support</div><div class="row">Dev Team</div><div class="row">Payment Team</div></div>
+<div><h3>4 Tickets · Newest</h3>
+<div class="row on" onclick="ticket('Login Issue','#QC-1042','High','In Progress','IT Support')"><b>Login Issue</b><br>OTP not coming <span class="badge">In Progress</span></div>
+<div class="row" onclick="ticket('App Crash','#QC-1041','Emergency','Open','Dev Team')"><b>App Crash</b><br>Crashes on dashboard <span class="badge">Open</span></div>
+<div class="row" onclick="ticket('Payment Error','#QC-1040','High','Open','Payment Team')"><b>Payment Error</b><br>Payment failed <span class="badge">Open</span></div>
+<div class="row" onclick="ticket('Slow / Loading','#QC-1038','Medium','Resolved','Performance Team')"><b>Slow / Loading</b><br>Page slow <span class="badge">Resolved</span></div></div>
+<div><h3 id="tTitle">Login Issue</h3><div class="msg">I cannot login, OTP is not coming.</div><div class="msg me">Ticket created and assigned to IT Support. We are checking it now.</div><div class="msg me">Status updated: In Progress.</div>
+<button class="pill" onclick="askBot('Track my ticket');show('assistant')">Ask Assistant</button></div>
+<div><h3>Details</h3><p>Ticket: <b id="tId">#QC-1042</b><br>Priority: <b id="tPri">High</b><br>Status: <b id="tStatus">In Progress</b><br>Team: <span id="tTeam">IT Support</span></p>
+<h4>Status Timeline</h4><div class="timeline"><div><span class="dot">●</span> Ticket raised</div><div><span class="dot">●</span> Assigned to team</div><div><span class="dot">●</span> In Progress</div><div>○ Resolved / Completed</div></div>
+<h4>Links</h4><p>Customer reports<br>Side conversations +</p></div></div></section>
+</main>
 <script>
-document.querySelectorAll('.cat,.pill').forEach(e=>e.onclick=()=>{e.parentElement.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));e.classList.add('on')});
-function add(t,u){let d=document.createElement('div');d.className='bubble'+(u?' user':'');d.textContent=t;chatlog.appendChild(d)}
-function reply(q){q=q.toLowerCase();if(q.includes('login')||q.includes('password'))return 'Try reset password. If OTP is not coming, I raised a Login Issue ticket — High priority, IT Support, status In Progress.';if(q.includes('crash'))return 'Ticket raised for Dev Team. Please share a screenshot of the crash.';if(q.includes('payment'))return 'Payment ticket raised. Please do not pay again until we confirm.';if(q.includes('track'))return 'Your ticket is In Progress. You will be updated when Resolved / Completed.';return 'Got it — ticket raised and assigned by priority. Status: Open.'}
-function askBot(q){add(q,1);setTimeout(()=>add(reply(q)),450)}
+function show(id){assistant.classList.toggle('hidden',id!=='assistant');tickets.classList.toggle('hidden',id!=='tickets');tabA.classList.toggle('on',id==='assistant');tabT.classList.toggle('on',id==='tickets')}
+document.querySelectorAll('.pill').forEach(e=>e.onclick=()=>{let p=e.parentElement;p.querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));e.classList.add('on')});
+function add(t,u){let d=document.createElement('div');d.className='bubble'+(u?' user':'');d.textContent=t;chatlog.appendChild(d);chatlog.scrollTop=99999}
+function reply(q){q=q.toLowerCase();if(q.includes('login')||q.includes('password'))return 'Try reset password from the login page. If OTP still does not come, I raised ticket #QC-1042 — High priority, IT Support, In Progress. Tap My Tickets to check.';if(q.includes('crash'))return 'Sorry — ticket #QC-1041 raised for Dev Team, Emergency priority, Open. Please share a screenshot.';if(q.includes('payment'))return 'Ticket #QC-1040 raised for Payment Team. Please do not pay again until we confirm.';if(q.includes('track')||q.includes('check'))return 'Your latest ticket #QC-1042 is In Progress. Tap My Tickets above to see full status.';if(q.includes('slow'))return 'Slow loading ticket is Resolved. Please refresh and check.';return 'Got it — I raised a ticket for this error and assigned it by priority. Check it in My Tickets.'}
+function askBot(q){show('assistant');add(q,1);setTimeout(()=>add(reply(q)),450)}
 function sendBot(){let i=document.getElementById('chatinput');if(i.value.trim()){askBot(i.value);i.value=''}}
+function ticket(t,id,p,s,team){tTitle.textContent=t;tId.textContent=id;tPri.textContent=p;tStatus.textContent=s;tTeam.textContent=team;document.querySelectorAll('#tickets .row').forEach(r=>r.classList.remove('on'));event.currentTarget.classList.add('on')}
 </script></body></html>
