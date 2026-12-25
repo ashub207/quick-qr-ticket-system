@@ -1,0 +1,1315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Quick QR Ticket System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="data:application/javascript;base64,dmFyIFFSQ29kZTshZnVuY3Rpb24oKXtmdW5jdGlvbiBhKGEpe3RoaXMubW9kZT1jLk1PREVfOEJJVF9CWVRFLHRoaXMuZGF0YT1hLHRoaXMucGFyc2VkRGF0YT1bXTtmb3IodmFyIGI9W10sZD0wLGU9dGhpcy5kYXRhLmxlbmd0aDtlPmQ7ZCsrKXt2YXIgZj10aGlzLmRhdGEuY2hhckNvZGVBdChkKTtmPjY1NTM2PyhiWzBdPTI0MHwoMTgzNTAwOCZmKT4+PjE4LGJbMV09MTI4fCgyNTgwNDgmZik+Pj4xMixiWzJdPTEyOHwoNDAzMiZmKT4+PjYsYlszXT0xMjh8NjMmZik6Zj4yMDQ4PyhiWzBdPTIyNHwoNjE0NDAmZik+Pj4xMixiWzFdPTEyOHwoNDAzMiZmKT4+PjYsYlsyXT0xMjh8NjMmZik6Zj4xMjg/KGJbMF09MTkyfCgxOTg0JmYpPj4+NixiWzFdPTEyOHw2MyZmKTpiWzBdPWYsdGhpcy5wYXJzZWREYXRhPXRoaXMucGFyc2VkRGF0YS5jb25jYXQoYil9dGhpcy5wYXJzZWREYXRhLmxlbmd0aCE9dGhpcy5kYXRhLmxlbmd0aCYmKHRoaXMucGFyc2VkRGF0YS51bnNoaWZ0KDE5MSksdGhpcy5wYXJzZWREYXRhLnVuc2hpZnQoMTg3KSx0aGlzLnBhcnNlZERhdGEudW5zaGlmdCgyMzkpKX1mdW5jdGlvbiBiKGEsYil7dGhpcy50eXBlTnVtYmVyPWEsdGhpcy5lcnJvckNvcnJlY3RMZXZlbD1iLHRoaXMubW9kdWxlcz1udWxsLHRoaXMubW9kdWxlQ291bnQ9MCx0aGlzLmRhdGFDYWNoZT1udWxsLHRoaXMuZGF0YUxpc3Q9W119ZnVuY3Rpb24gaShhLGIpe2lmKHZvaWQgMD09YS5sZW5ndGgpdGhyb3cgbmV3IEVycm9yKGEubGVuZ3RoKyIvIitiKTtmb3IodmFyIGM9MDtjPGEubGVuZ3RoJiYwPT1hW2NdOyljKys7dGhpcy5udW09bmV3IEFycmF5KGEubGVuZ3RoLWMrYik7Zm9yKHZhciBkPTA7ZDxhLmxlbmd0aC1jO2QrKyl0aGlzLm51bVtkXT1hW2QrY119ZnVuY3Rpb24gaihhLGIpe3RoaXMudG90YWxDb3VudD1hLHRoaXMuZGF0YUNvdW50PWJ9ZnVuY3Rpb24gaygpe3RoaXMuYnVmZmVyPVtdLHRoaXMubGVuZ3RoPTB9ZnVuY3Rpb24gbSgpe3JldHVybiJ1bmRlZmluZWQiIT10eXBlb2YgQ2FudmFzUmVuZGVyaW5nQ29udGV4dDJEfWZ1bmN0aW9uIG4oKXt2YXIgYT0hMSxiPW5hdmlnYXRvci51c2VyQWdlbnQ7cmV0dXJuL2FuZHJvaWQvaS50ZXN0KGIpJiYoYT0hMCxhTWF0PWIudG9TdHJpbmcoKS5tYXRjaCgvYW5kcm9pZCAoWzAtOV1cLlswLTldKS9pKSxhTWF0JiZhTWF0WzFdJiYoYT1wYXJzZUZsb2F0KGFNYXRbMV0pKSksYX1mdW5jdGlvbiByKGEsYil7Zm9yKHZhciBjPTEsZT1zKGEpLGY9MCxnPWwubGVuZ3RoO2c+PWY7ZisrKXt2YXIgaD0wO3N3aXRjaChiKXtjYXNlIGQuTDpoPWxbZl1bMF07YnJlYWs7Y2FzZSBkLk06aD1sW2ZdWzFdO2JyZWFrO2Nhc2UgZC5ROmg9bFtmXVsyXTticmVhaztjYXNlIGQuSDpoPWxbZl1bM119aWYoaD49ZSlicmVhaztjKyt9aWYoYz5sLmxlbmd0aCl0aHJvdyBuZXcgRXJyb3IoIlRvbyBsb25nIGRhdGEiKTtyZXR1cm4gY31mdW5jdGlvbiBzKGEpe3ZhciBiPWVuY29kZVVSSShhKS50b1N0cmluZygpLnJlcGxhY2UoL1wlWzAtOWEtZkEtRl17Mn0vZywiYSIpO3JldHVybiBiLmxlbmd0aCsoYi5sZW5ndGghPWE/MzowKX1hLnByb3RvdHlwZT17Z2V0TGVuZ3RoOmZ1bmN0aW9uKCl7cmV0dXJuIHRoaXMucGFyc2VkRGF0YS5sZW5ndGh9LHdyaXRlOmZ1bmN0aW9uKGEpe2Zvcih2YXIgYj0wLGM9dGhpcy5wYXJzZWREYXRhLmxlbmd0aDtjPmI7YisrKWEucHV0KHRoaXMucGFyc2VkRGF0YVtiXSw4KX19LGIucHJvdG90eXBlPXthZGREYXRhOmZ1bmN0aW9uKGIpe3ZhciBjPW5ldyBhKGIpO3RoaXMuZGF0YUxpc3QucHVzaChjKSx0aGlzLmRhdGFDYWNoZT1udWxsfSxpc0Rhcms6ZnVuY3Rpb24oYSxiKXtpZigwPmF8fHRoaXMubW9kdWxlQ291bnQ8PWF8fDA+Ynx8dGhpcy5tb2R1bGVDb3VudDw9Yil0aHJvdyBuZXcgRXJyb3IoYSsiLCIrYik7cmV0dXJuIHRoaXMubW9kdWxlc1thXVtiXX0sZ2V0TW9kdWxlQ291bnQ6ZnVuY3Rpb24oKXtyZXR1cm4gdGhpcy5tb2R1bGVDb3VudH0sbWFrZTpmdW5jdGlvbigpe3RoaXMubWFrZUltcGwoITEsdGhpcy5nZXRCZXN0TWFza1BhdHRlcm4oKSl9LG1ha2VJbXBsOmZ1bmN0aW9uKGEsYyl7dGhpcy5tb2R1bGVDb3VudD00KnRoaXMudHlwZU51bWJlcisxNyx0aGlzLm1vZHVsZXM9bmV3IEFycmF5KHRoaXMubW9kdWxlQ291bnQpO2Zvcih2YXIgZD0wO2Q8dGhpcy5tb2R1bGVDb3VudDtkKyspe3RoaXMubW9kdWxlc1tkXT1uZXcgQXJyYXkodGhpcy5tb2R1bGVDb3VudCk7Zm9yKHZhciBlPTA7ZTx0aGlzLm1vZHVsZUNvdW50O2UrKyl0aGlzLm1vZHVsZXNbZF1bZV09bnVsbH10aGlzLnNldHVwUG9zaXRpb25Qcm9iZVBhdHRlcm4oMCwwKSx0aGlzLnNldHVwUG9zaXRpb25Qcm9iZVBhdHRlcm4odGhpcy5tb2R1bGVDb3VudC03LDApLHRoaXMuc2V0dXBQb3NpdGlvblByb2JlUGF0dGVybigwLHRoaXMubW9kdWxlQ291bnQtNyksdGhpcy5zZXR1cFBvc2l0aW9uQWRqdXN0UGF0dGVybigpLHRoaXMuc2V0dXBUaW1pbmdQYXR0ZXJuKCksdGhpcy5zZXR1cFR5cGVJbmZvKGEsYyksdGhpcy50eXBlTnVtYmVyPj03JiZ0aGlzLnNldHVwVHlwZU51bWJlcihhKSxudWxsPT10aGlzLmRhdGFDYWNoZSYmKHRoaXMuZGF0YUNhY2hlPWIuY3JlYXRlRGF0YSh0aGlzLnR5cGVOdW1iZXIsdGhpcy5lcnJvckNvcnJlY3RMZXZlbCx0aGlzLmRhdGFMaXN0KSksdGhpcy5tYXBEYXRhKHRoaXMuZGF0YUNhY2hlLGMpfSxzZXR1cFBvc2l0aW9uUHJvYmVQYXR0ZXJuOmZ1bmN0aW9uKGEsYil7Zm9yKHZhciBjPS0xOzc+PWM7YysrKWlmKCEoLTE+PWErY3x8dGhpcy5tb2R1bGVDb3VudDw9YStjKSlmb3IodmFyIGQ9LTE7Nz49ZDtkKyspLTE+PWIrZHx8dGhpcy5tb2R1bGVDb3VudDw9YitkfHwodGhpcy5tb2R1bGVzW2ErY11bYitkXT1jPj0wJiY2Pj1jJiYoMD09ZHx8Nj09ZCl8fGQ+PTAmJjY+PWQmJigwPT1jfHw2PT1jKXx8Yz49MiYmND49YyYmZD49MiYmND49ZD8hMDohMSl9LGdldEJlc3RNYXNrUGF0dGVybjpmdW5jdGlvbigpe2Zvcih2YXIgYT0wLGI9MCxjPTA7OD5jO2MrKyl7dGhpcy5tYWtlSW1wbCghMCxjKTt2YXIgZD1mLmdldExvc3RQb2ludCh0aGlzKTsoMD09Y3x8YT5kKSYmKGE9ZCxiPWMpfXJldHVybiBifSxjcmVhdGVNb3ZpZUNsaXA6ZnVuY3Rpb24oYSxiLGMpe3ZhciBkPWEuY3JlYXRlRW1wdHlNb3ZpZUNsaXAoYixjKSxlPTE7dGhpcy5tYWtlKCk7Zm9yKHZhciBmPTA7Zjx0aGlzLm1vZHVsZXMubGVuZ3RoO2YrKylmb3IodmFyIGc9ZiplLGg9MDtoPHRoaXMubW9kdWxlc1tmXS5sZW5ndGg7aCsrKXt2YXIgaT1oKmUsaj10aGlzLm1vZHVsZXNbZl1baF07aiYmKGQuYmVnaW5GaWxsKDAsMTAwKSxkLm1vdmVUbyhpLGcpLGQubGluZVRvKGkrZSxnKSxkLmxpbmVUbyhpK2UsZytlKSxkLmxpbmVUbyhpLGcrZSksZC5lbmRGaWxsKCkpfXJldHVybiBkfSxzZXR1cFRpbWluZ1BhdHRlcm46ZnVuY3Rpb24oKXtmb3IodmFyIGE9ODthPHRoaXMubW9kdWxlQ291bnQtODthKyspbnVsbD09dGhpcy5tb2R1bGVzW2FdWzZdJiYodGhpcy5tb2R1bGVzW2FdWzZdPTA9PWElMik7Zm9yKHZhciBiPTg7Yjx0aGlzLm1vZHVsZUNvdW50LTg7YisrKW51bGw9PXRoaXMubW9kdWxlc1s2XVtiXSYmKHRoaXMubW9kdWxlc1s2XVtiXT0wPT1iJTIpfSxzZXR1cFBvc2l0aW9uQWRqdXN0UGF0dGVybjpmdW5jdGlvbigpe2Zvcih2YXIgYT1mLmdldFBhdHRlcm5Qb3NpdGlvbih0aGlzLnR5cGVOdW1iZXIpLGI9MDtiPGEubGVuZ3RoO2IrKylmb3IodmFyIGM9MDtjPGEubGVuZ3RoO2MrKyl7dmFyIGQ9YVtiXSxlPWFbY107aWYobnVsbD09dGhpcy5tb2R1bGVzW2RdW2VdKWZvcih2YXIgZz0tMjsyPj1nO2crKylmb3IodmFyIGg9LTI7Mj49aDtoKyspdGhpcy5tb2R1bGVzW2QrZ11bZStoXT0tMj09Z3x8Mj09Z3x8LTI9PWh8fDI9PWh8fDA9PWcmJjA9PWg/ITA6ITF9fSxzZXR1cFR5cGVOdW1iZXI6ZnVuY3Rpb24oYSl7Zm9yKHZhciBiPWYuZ2V0QkNIVHlwZU51bWJlcih0aGlzLnR5cGVOdW1iZXIpLGM9MDsxOD5jO2MrKyl7dmFyIGQ9IWEmJjE9PSgxJmI+PmMpO3RoaXMubW9kdWxlc1tNYXRoLmZsb29yKGMvMyldW2MlMyt0aGlzLm1vZHVsZUNvdW50LTgtM109ZH1mb3IodmFyIGM9MDsxOD5jO2MrKyl7dmFyIGQ9IWEmJjE9PSgxJmI+PmMpO3RoaXMubW9kdWxlc1tjJTMrdGhpcy5tb2R1bGVDb3VudC04LTNdW01hdGguZmxvb3IoYy8zKV09ZH19LHNldHVwVHlwZUluZm86ZnVuY3Rpb24oYSxiKXtmb3IodmFyIGM9dGhpcy5lcnJvckNvcnJlY3RMZXZlbDw8M3xiLGQ9Zi5nZXRCQ0hUeXBlSW5mbyhjKSxlPTA7MTU+ZTtlKyspe3ZhciBnPSFhJiYxPT0oMSZkPj5lKTs2PmU/dGhpcy5tb2R1bGVzW2VdWzhdPWc6OD5lP3RoaXMubW9kdWxlc1tlKzFdWzhdPWc6dGhpcy5tb2R1bGVzW3RoaXMubW9kdWxlQ291bnQtMTUrZV1bOF09Z31mb3IodmFyIGU9MDsxNT5lO2UrKyl7dmFyIGc9IWEmJjE9PSgxJmQ+PmUpOzg+ZT90aGlzLm1vZHVsZXNbOF1bdGhpcy5tb2R1bGVDb3VudC1lLTFdPWc6OT5lP3RoaXMubW9kdWxlc1s4XVsxNS1lLTErMV09Zzp0aGlzLm1vZHVsZXNbOF1bMTUtZS0xXT1nfXRoaXMubW9kdWxlc1t0aGlzLm1vZHVsZUNvdW50LThdWzhdPSFhfSxtYXBEYXRhOmZ1bmN0aW9uKGEsYil7Zm9yKHZhciBjPS0xLGQ9dGhpcy5tb2R1bGVDb3VudC0xLGU9NyxnPTAsaD10aGlzLm1vZHVsZUNvdW50LTE7aD4wO2gtPTIpZm9yKDY9PWgmJmgtLTs7KXtmb3IodmFyIGk9MDsyPmk7aSsrKWlmKG51bGw9PXRoaXMubW9kdWxlc1tkXVtoLWldKXt2YXIgaj0hMTtnPGEubGVuZ3RoJiYoaj0xPT0oMSZhW2ddPj4+ZSkpO3ZhciBrPWYuZ2V0TWFzayhiLGQsaC1pKTtrJiYoaj0haiksdGhpcy5tb2R1bGVzW2RdW2gtaV09aixlLS0sLTE9PWUmJihnKyssZT03KX1pZihkKz1jLDA+ZHx8dGhpcy5tb2R1bGVDb3VudDw9ZCl7ZC09YyxjPS1jO2JyZWFrfX19fSxiLlBBRDA9MjM2LGIuUEFEMT0xNyxiLmNyZWF0ZURhdGE9ZnVuY3Rpb24oYSxjLGQpe2Zvcih2YXIgZT1qLmdldFJTQmxvY2tzKGEsYyksZz1uZXcgayxoPTA7aDxkLmxlbmd0aDtoKyspe3ZhciBpPWRbaF07Zy5wdXQoaS5tb2RlLDQpLGcucHV0KGkuZ2V0TGVuZ3RoKCksZi5nZXRMZW5ndGhJbkJpdHMoaS5tb2RlLGEpKSxpLndyaXRlKGcpfWZvcih2YXIgbD0wLGg9MDtoPGUubGVuZ3RoO2grKylsKz1lW2hdLmRhdGFDb3VudDtpZihnLmdldExlbmd0aEluQml0cygpPjgqbCl0aHJvdyBuZXcgRXJyb3IoImNvZGUgbGVuZ3RoIG92ZXJmbG93LiAoIitnLmdldExlbmd0aEluQml0cygpKyI+Iis4KmwrIikiKTtmb3IoZy5nZXRMZW5ndGhJbkJpdHMoKSs0PD04KmwmJmcucHV0KDAsNCk7MCE9Zy5nZXRMZW5ndGhJbkJpdHMoKSU4OylnLnB1dEJpdCghMSk7Zm9yKDs7KXtpZihnLmdldExlbmd0aEluQml0cygpPj04KmwpYnJlYWs7aWYoZy5wdXQoYi5QQUQwLDgpLGcuZ2V0TGVuZ3RoSW5CaXRzKCk+PTgqbClicmVhaztnLnB1dChiLlBBRDEsOCl9cmV0dXJuIGIuY3JlYXRlQnl0ZXMoZyxlKX0sYi5jcmVhdGVCeXRlcz1mdW5jdGlvbihhLGIpe2Zvcih2YXIgYz0wLGQ9MCxlPTAsZz1uZXcgQXJyYXkoYi5sZW5ndGgpLGg9bmV3IEFycmF5KGIubGVuZ3RoKSxqPTA7ajxiLmxlbmd0aDtqKyspe3ZhciBrPWJbal0uZGF0YUNvdW50LGw9YltqXS50b3RhbENvdW50LWs7ZD1NYXRoLm1heChkLGspLGU9TWF0aC5tYXgoZSxsKSxnW2pdPW5ldyBBcnJheShrKTtmb3IodmFyIG09MDttPGdbal0ubGVuZ3RoO20rKylnW2pdW21dPTI1NSZhLmJ1ZmZlclttK2NdO2MrPWs7dmFyIG49Zi5nZXRFcnJvckNvcnJlY3RQb2x5bm9taWFsKGwpLG89bmV3IGkoZ1tqXSxuLmdldExlbmd0aCgpLTEpLHA9by5tb2Qobik7aFtqXT1uZXcgQXJyYXkobi5nZXRMZW5ndGgoKS0xKTtmb3IodmFyIG09MDttPGhbal0ubGVuZ3RoO20rKyl7dmFyIHE9bStwLmdldExlbmd0aCgpLWhbal0ubGVuZ3RoO2hbal1bbV09cT49MD9wLmdldChxKTowfX1mb3IodmFyIHI9MCxtPTA7bTxiLmxlbmd0aDttKyspcis9YlttXS50b3RhbENvdW50O2Zvcih2YXIgcz1uZXcgQXJyYXkociksdD0wLG09MDtkPm07bSsrKWZvcih2YXIgaj0wO2o8Yi5sZW5ndGg7aisrKW08Z1tqXS5sZW5ndGgmJihzW3QrK109Z1tqXVttXSk7Zm9yKHZhciBtPTA7ZT5tO20rKylmb3IodmFyIGo9MDtqPGIubGVuZ3RoO2orKyltPGhbal0ubGVuZ3RoJiYoc1t0KytdPWhbal1bbV0pO3JldHVybiBzfTtmb3IodmFyIGM9e01PREVfTlVNQkVSOjEsTU9ERV9BTFBIQV9OVU06MixNT0RFXzhCSVRfQllURTo0LE1PREVfS0FOSkk6OH0sZD17TDoxLE06MCxROjMsSDoyfSxlPXtQQVRURVJOMDAwOjAsUEFUVEVSTjAwMToxLFBBVFRFUk4wMTA6MixQQVRURVJOMDExOjMsUEFUVEVSTjEwMDo0LFBBVFRFUk4xMDE6NSxQQVRURVJOMTEwOjYsUEFUVEVSTjExMTo3fSxmPXtQQVRURVJOX1BPU0lUSU9OX1RBQkxFOltbXSxbNiwxOF0sWzYsMjJdLFs2LDI2XSxbNiwzMF0sWzYsMzRdLFs2LDIyLDM4XSxbNiwyNCw0Ml0sWzYsMjYsNDZdLFs2LDI4LDUwXSxbNiwzMCw1NF0sWzYsMzIsNThdLFs2LDM0LDYyXSxbNiwyNiw0Niw2Nl0sWzYsMjYsNDgsNzBdLFs2LDI2LDUwLDc0XSxbNiwzMCw1NCw3OF0sWzYsMzAsNTYsODJdLFs2LDMwLDU4LDg2XSxbNiwzNCw2Miw5MF0sWzYsMjgsNTAsNzIsOTRdLFs2LDI2LDUwLDc0LDk4XSxbNiwzMCw1NCw3OCwxMDJdLFs2LDI4LDU0LDgwLDEwNl0sWzYsMzIsNTgsODQsMTEwXSxbNiwzMCw1OCw4NiwxMTRdLFs2LDM0LDYyLDkwLDExOF0sWzYsMjYsNTAsNzQsOTgsMTIyXSxbNiwzMCw1NCw3OCwxMDIsMTI2XSxbNiwyNiw1Miw3OCwxMDQsMTMwXSxbNiwzMCw1Niw4MiwxMDgsMTM0XSxbNiwzNCw2MCw4NiwxMTIsMTM4XSxbNiwzMCw1OCw4NiwxMTQsMTQyXSxbNiwzNCw2Miw5MCwxMTgsMTQ2XSxbNiwzMCw1NCw3OCwxMDIsMTI2LDE1MF0sWzYsMjQsNTAsNzYsMTAyLDEyOCwxNTRdLFs2LDI4LDU0LDgwLDEwNiwxMzIsMTU4XSxbNiwzMiw1OCw4NCwxMTAsMTM2LDE2Ml0sWzYsMjYsNTQsODIsMTEwLDEzOCwxNjZdLFs2LDMwLDU4LDg2LDExNCwxNDIsMTcwXV0sRzE1OjEzMzUsRzE4Ojc5NzMsRzE1X01BU0s6MjE1MjIsZ2V0QkNIVHlwZUluZm86ZnVuY3Rpb24oYSl7Zm9yKHZhciBiPWE8PDEwO2YuZ2V0QkNIRGlnaXQoYiktZi5nZXRCQ0hEaWdpdChmLkcxNSk+PTA7KWJePWYuRzE1PDxmLmdldEJDSERpZ2l0KGIpLWYuZ2V0QkNIRGlnaXQoZi5HMTUpO3JldHVybihhPDwxMHxiKV5mLkcxNV9NQVNLfSxnZXRCQ0hUeXBlTnVtYmVyOmZ1bmN0aW9uKGEpe2Zvcih2YXIgYj1hPDwxMjtmLmdldEJDSERpZ2l0KGIpLWYuZ2V0QkNIRGlnaXQoZi5HMTgpPj0wOyliXj1mLkcxODw8Zi5nZXRCQ0hEaWdpdChiKS1mLmdldEJDSERpZ2l0KGYuRzE4KTtyZXR1cm4gYTw8MTJ8Yn0sZ2V0QkNIRGlnaXQ6ZnVuY3Rpb24oYSl7Zm9yKHZhciBiPTA7MCE9YTspYisrLGE+Pj49MTtyZXR1cm4gYn0sZ2V0UGF0dGVyblBvc2l0aW9uOmZ1bmN0aW9uKGEpe3JldHVybiBmLlBBVFRFUk5fUE9TSVRJT05fVEFCTEVbYS0xXX0sZ2V0TWFzazpmdW5jdGlvbihhLGIsYyl7c3dpdGNoKGEpe2Nhc2UgZS5QQVRURVJOMDAwOnJldHVybiAwPT0oYitjKSUyO2Nhc2UgZS5QQVRURVJOMDAxOnJldHVybiAwPT1iJTI7Y2FzZSBlLlBBVFRFUk4wMTA6cmV0dXJuIDA9PWMlMztjYXNlIGUuUEFUVEVSTjAxMTpyZXR1cm4gMD09KGIrYyklMztjYXNlIGUuUEFUVEVSTjEwMDpyZXR1cm4gMD09KE1hdGguZmxvb3IoYi8yKStNYXRoLmZsb29yKGMvMykpJTI7Y2FzZSBlLlBBVFRFUk4xMDE6cmV0dXJuIDA9PWIqYyUyK2IqYyUzO2Nhc2UgZS5QQVRURVJOMTEwOnJldHVybiAwPT0oYipjJTIrYipjJTMpJTI7Y2FzZSBlLlBBVFRFUk4xMTE6cmV0dXJuIDA9PShiKmMlMysoYitjKSUyKSUyO2RlZmF1bHQ6dGhyb3cgbmV3IEVycm9yKCJiYWQgbWFza1BhdHRlcm46IithKX19LGdldEVycm9yQ29ycmVjdFBvbHlub21pYWw6ZnVuY3Rpb24oYSl7Zm9yKHZhciBiPW5ldyBpKFsxXSwwKSxjPTA7YT5jO2MrKyliPWIubXVsdGlwbHkobmV3IGkoWzEsZy5nZXhwKGMpXSwwKSk7cmV0dXJuIGJ9LGdldExlbmd0aEluQml0czpmdW5jdGlvbihhLGIpe2lmKGI+PTEmJjEwPmIpc3dpdGNoKGEpe2Nhc2UgYy5NT0RFX05VTUJFUjpyZXR1cm4gMTA7Y2FzZSBjLk1PREVfQUxQSEFfTlVNOnJldHVybiA5O2Nhc2UgYy5NT0RFXzhCSVRfQllURTpyZXR1cm4gODtjYXNlIGMuTU9ERV9LQU5KSTpyZXR1cm4gODtkZWZhdWx0OnRocm93IG5ldyBFcnJvcigibW9kZToiK2EpfWVsc2UgaWYoMjc+Yilzd2l0Y2goYSl7Y2FzZSBjLk1PREVfTlVNQkVSOnJldHVybiAxMjtjYXNlIGMuTU9ERV9BTFBIQV9OVU06cmV0dXJuIDExO2Nhc2UgYy5NT0RFXzhCSVRfQllURTpyZXR1cm4gMTY7Y2FzZSBjLk1PREVfS0FOSkk6cmV0dXJuIDEwO2RlZmF1bHQ6dGhyb3cgbmV3IEVycm9yKCJtb2RlOiIrYSl9ZWxzZXtpZighKDQxPmIpKXRocm93IG5ldyBFcnJvcigidHlwZToiK2IpO3N3aXRjaChhKXtjYXNlIGMuTU9ERV9OVU1CRVI6cmV0dXJuIDE0O2Nhc2UgYy5NT0RFX0FMUEhBX05VTTpyZXR1cm4gMTM7Y2FzZSBjLk1PREVfOEJJVF9CWVRFOnJldHVybiAxNjtjYXNlIGMuTU9ERV9LQU5KSTpyZXR1cm4gMTI7ZGVmYXVsdDp0aHJvdyBuZXcgRXJyb3IoIm1vZGU6IithKX19fSxnZXRMb3N0UG9pbnQ6ZnVuY3Rpb24oYSl7Zm9yKHZhciBiPWEuZ2V0TW9kdWxlQ291bnQoKSxjPTAsZD0wO2I+ZDtkKyspZm9yKHZhciBlPTA7Yj5lO2UrKyl7Zm9yKHZhciBmPTAsZz1hLmlzRGFyayhkLGUpLGg9LTE7MT49aDtoKyspaWYoISgwPmQraHx8ZCtoPj1iKSlmb3IodmFyIGk9LTE7MT49aTtpKyspMD5lK2l8fGUraT49Ynx8KDAhPWh8fDAhPWkpJiZnPT1hLmlzRGFyayhkK2gsZStpKSYmZisrO2Y+NSYmKGMrPTMrZi01KX1mb3IodmFyIGQ9MDtiLTE+ZDtkKyspZm9yKHZhciBlPTA7Yi0xPmU7ZSsrKXt2YXIgaj0wO2EuaXNEYXJrKGQsZSkmJmorKyxhLmlzRGFyayhkKzEsZSkmJmorKyxhLmlzRGFyayhkLGUrMSkmJmorKyxhLmlzRGFyayhkKzEsZSsxKSYmaisrLCgwPT1qfHw0PT1qKSYmKGMrPTMpfWZvcih2YXIgZD0wO2I+ZDtkKyspZm9yKHZhciBlPTA7Yi02PmU7ZSsrKWEuaXNEYXJrKGQsZSkmJiFhLmlzRGFyayhkLGUrMSkmJmEuaXNEYXJrKGQsZSsyKSYmYS5pc0RhcmsoZCxlKzMpJiZhLmlzRGFyayhkLGUrNCkmJiFhLmlzRGFyayhkLGUrNSkmJmEuaXNEYXJrKGQsZSs2KSYmKGMrPTQwKTtmb3IodmFyIGU9MDtiPmU7ZSsrKWZvcih2YXIgZD0wO2ItNj5kO2QrKylhLmlzRGFyayhkLGUpJiYhYS5pc0RhcmsoZCsxLGUpJiZhLmlzRGFyayhkKzIsZSkmJmEuaXNEYXJrKGQrMyxlKSYmYS5pc0RhcmsoZCs0LGUpJiYhYS5pc0RhcmsoZCs1LGUpJiZhLmlzRGFyayhkKzYsZSkmJihjKz00MCk7Zm9yKHZhciBrPTAsZT0wO2I+ZTtlKyspZm9yKHZhciBkPTA7Yj5kO2QrKylhLmlzRGFyayhkLGUpJiZrKys7dmFyIGw9TWF0aC5hYnMoMTAwKmsvYi9iLTUwKS81O3JldHVybiBjKz0xMCpsfX0sZz17Z2xvZzpmdW5jdGlvbihhKXtpZigxPmEpdGhyb3cgbmV3IEVycm9yKCJnbG9nKCIrYSsiKSIpO3JldHVybiBnLkxPR19UQUJMRVthXX0sZ2V4cDpmdW5jdGlvbihhKXtmb3IoOzA+YTspYSs9MjU1O2Zvcig7YT49MjU2OylhLT0yNTU7cmV0dXJuIGcuRVhQX1RBQkxFW2FdfSxFWFBfVEFCTEU6bmV3IEFycmF5KDI1NiksTE9HX1RBQkxFOm5ldyBBcnJheSgyNTYpfSxoPTA7OD5oO2grKylnLkVYUF9UQUJMRVtoXT0xPDxoO2Zvcih2YXIgaD04OzI1Nj5oO2grKylnLkVYUF9UQUJMRVtoXT1nLkVYUF9UQUJMRVtoLTRdXmcuRVhQX1RBQkxFW2gtNV1eZy5FWFBfVEFCTEVbaC02XV5nLkVYUF9UQUJMRVtoLThdO2Zvcih2YXIgaD0wOzI1NT5oO2grKylnLkxPR19UQUJMRVtnLkVYUF9UQUJMRVtoXV09aDtpLnByb3RvdHlwZT17Z2V0OmZ1bmN0aW9uKGEpe3JldHVybiB0aGlzLm51bVthXX0sZ2V0TGVuZ3RoOmZ1bmN0aW9uKCl7cmV0dXJuIHRoaXMubnVtLmxlbmd0aH0sbXVsdGlwbHk6ZnVuY3Rpb24oYSl7Zm9yKHZhciBiPW5ldyBBcnJheSh0aGlzLmdldExlbmd0aCgpK2EuZ2V0TGVuZ3RoKCktMSksYz0wO2M8dGhpcy5nZXRMZW5ndGgoKTtjKyspZm9yKHZhciBkPTA7ZDxhLmdldExlbmd0aCgpO2QrKyliW2MrZF1ePWcuZ2V4cChnLmdsb2codGhpcy5nZXQoYykpK2cuZ2xvZyhhLmdldChkKSkpO3JldHVybiBuZXcgaShiLDApfSxtb2Q6ZnVuY3Rpb24oYSl7aWYodGhpcy5nZXRMZW5ndGgoKS1hLmdldExlbmd0aCgpPDApcmV0dXJuIHRoaXM7Zm9yKHZhciBiPWcuZ2xvZyh0aGlzLmdldCgwKSktZy5nbG9nKGEuZ2V0KDApKSxjPW5ldyBBcnJheSh0aGlzLmdldExlbmd0aCgpKSxkPTA7ZDx0aGlzLmdldExlbmd0aCgpO2QrKyljW2RdPXRoaXMuZ2V0KGQpO2Zvcih2YXIgZD0wO2Q8YS5nZXRMZW5ndGgoKTtkKyspY1tkXV49Zy5nZXhwKGcuZ2xvZyhhLmdldChkKSkrYik7cmV0dXJuIG5ldyBpKGMsMCkubW9kKGEpfX0sai5SU19CTE9DS19UQUJMRT1bWzEsMjYsMTldLFsxLDI2LDE2XSxbMSwyNiwxM10sWzEsMjYsOV0sWzEsNDQsMzRdLFsxLDQ0LDI4XSxbMSw0NCwyMl0sWzEsNDQsMTZdLFsxLDcwLDU1XSxbMSw3MCw0NF0sWzIsMzUsMTddLFsyLDM1LDEzXSxbMSwxMDAsODBdLFsyLDUwLDMyXSxbMiw1MCwyNF0sWzQsMjUsOV0sWzEsMTM0LDEwOF0sWzIsNjcsNDNdLFsyLDMzLDE1LDIsMzQsMTZdLFsyLDMzLDExLDIsMzQsMTJdLFsyLDg2LDY4XSxbNCw0MywyN10sWzQsNDMsMTldLFs0LDQzLDE1XSxbMiw5OCw3OF0sWzQsNDksMzFdLFsyLDMyLDE0LDQsMzMsMTVdLFs0LDM5LDEzLDEsNDAsMTRdLFsyLDEyMSw5N10sWzIsNjAsMzgsMiw2MSwzOV0sWzQsNDAsMTgsMiw0MSwxOV0sWzQsNDAsMTQsMiw0MSwxNV0sWzIsMTQ2LDExNl0sWzMsNTgsMzYsMiw1OSwzN10sWzQsMzYsMTYsNCwzNywxN10sWzQsMzYsMTIsNCwzNywxM10sWzIsODYsNjgsMiw4Nyw2OV0sWzQsNjksNDMsMSw3MCw0NF0sWzYsNDMsMTksMiw0NCwyMF0sWzYsNDMsMTUsMiw0NCwxNl0sWzQsMTAxLDgxXSxbMSw4MCw1MCw0LDgxLDUxXSxbNCw1MCwyMiw0LDUxLDIzXSxbMywzNiwxMiw4LDM3LDEzXSxbMiwxMTYsOTIsMiwxMTcsOTNdLFs2LDU4LDM2LDIsNTksMzddLFs0LDQ2LDIwLDYsNDcsMjFdLFs3LDQyLDE0LDQsNDMsMTVdLFs0LDEzMywxMDddLFs4LDU5LDM3LDEsNjAsMzhdLFs4LDQ0LDIwLDQsNDUsMjFdLFsxMiwzMywxMSw0LDM0LDEyXSxbMywxNDUsMTE1LDEsMTQ2LDExNl0sWzQsNjQsNDAsNSw2NSw0MV0sWzExLDM2LDE2LDUsMzcsMTddLFsxMSwzNiwxMiw1LDM3LDEzXSxbNSwxMDksODcsMSwxMTAsODhdLFs1LDY1LDQxLDUsNjYsNDJdLFs1LDU0LDI0LDcsNTUsMjVdLFsxMSwzNiwxMl0sWzUsMTIyLDk4LDEsMTIzLDk5XSxbNyw3Myw0NSwzLDc0LDQ2XSxbMTUsNDMsMTksMiw0NCwyMF0sWzMsNDUsMTUsMTMsNDYsMTZdLFsxLDEzNSwxMDcsNSwxMzYsMTA4XSxbMTAsNzQsNDYsMSw3NSw0N10sWzEsNTAsMjIsMTUsNTEsMjNdLFsyLDQyLDE0LDE3LDQzLDE1XSxbNSwxNTAsMTIwLDEsMTUxLDEyMV0sWzksNjksNDMsNCw3MCw0NF0sWzE3LDUwLDIyLDEsNTEsMjNdLFsyLDQyLDE0LDE5LDQzLDE1XSxbMywxNDEsMTEzLDQsMTQyLDExNF0sWzMsNzAsNDQsMTEsNzEsNDVdLFsxNyw0NywyMSw0LDQ4LDIyXSxbOSwzOSwxMywxNiw0MCwxNF0sWzMsMTM1LDEwNyw1LDEzNiwxMDhdLFszLDY3LDQxLDEzLDY4LDQyXSxbMTUsNTQsMjQsNSw1NSwyNV0sWzE1LDQzLDE1LDEwLDQ0LDE2XSxbNCwxNDQsMTE2LDQsMTQ1LDExN10sWzE3LDY4LDQyXSxbMTcsNTAsMjIsNiw1MSwyM10sWzE5LDQ2LDE2LDYsNDcsMTddLFsyLDEzOSwxMTEsNywxNDAsMTEyXSxbMTcsNzQsNDZdLFs3LDU0LDI0LDE2LDU1LDI1XSxbMzQsMzcsMTNdLFs0LDE1MSwxMjEsNSwxNTIsMTIyXSxbNCw3NSw0NywxNCw3Niw0OF0sWzExLDU0LDI0LDE0LDU1LDI1XSxbMTYsNDUsMTUsMTQsNDYsMTZdLFs2LDE0NywxMTcsNCwxNDgsMTE4XSxbNiw3Myw0NSwxNCw3NCw0Nl0sWzExLDU0LDI0LDE2LDU1LDI1XSxbMzAsNDYsMTYsMiw0NywxN10sWzgsMTMyLDEwNiw0LDEzMywxMDddLFs4LDc1LDQ3LDEzLDc2LDQ4XSxbNyw1NCwyNCwyMiw1NSwyNV0sWzIyLDQ1LDE1LDEzLDQ2LDE2XSxbMTAsMTQyLDExNCwyLDE0MywxMTVdLFsxOSw3NCw0Niw0LDc1LDQ3XSxbMjgsNTAsMjIsNiw1MSwyM10sWzMzLDQ2LDE2LDQsNDcsMTddLFs4LDE1MiwxMjIsNCwxNTMsMTIzXSxbMjIsNzMsNDUsMyw3NCw0Nl0sWzgsNTMsMjMsMjYsNTQsMjRdLFsxMiw0NSwxNSwyOCw0NiwxNl0sWzMsMTQ3LDExNywxMCwxNDgsMTE4XSxbMyw3Myw0NSwyMyw3NCw0Nl0sWzQsNTQsMjQsMzEsNTUsMjVdLFsxMSw0NSwxNSwzMSw0NiwxNl0sWzcsMTQ2LDExNiw3LDE0NywxMTddLFsyMSw3Myw0NSw3LDc0LDQ2XSxbMSw1MywyMywzNyw1NCwyNF0sWzE5LDQ1LDE1LDI2LDQ2LDE2XSxbNSwxNDUsMTE1LDEwLDE0NiwxMTZdLFsxOSw3NSw0NywxMCw3Niw0OF0sWzE1LDU0LDI0LDI1LDU1LDI1XSxbMjMsNDUsMTUsMjUsNDYsMTZdLFsxMywxNDUsMTE1LDMsMTQ2LDExNl0sWzIsNzQsNDYsMjksNzUsNDddLFs0Miw1NCwyNCwxLDU1LDI1XSxbMjMsNDUsMTUsMjgsNDYsMTZdLFsxNywxNDUsMTE1XSxbMTAsNzQsNDYsMjMsNzUsNDddLFsxMCw1NCwyNCwzNSw1NSwyNV0sWzE5LDQ1LDE1LDM1LDQ2LDE2XSxbMTcsMTQ1LDExNSwxLDE0NiwxMTZdLFsxNCw3NCw0NiwyMSw3NSw0N10sWzI5LDU0LDI0LDE5LDU1LDI1XSxbMTEsNDUsMTUsNDYsNDYsMTZdLFsxMywxNDUsMTE1LDYsMTQ2LDExNl0sWzE0LDc0LDQ2LDIzLDc1LDQ3XSxbNDQsNTQsMjQsNyw1NSwyNV0sWzU5LDQ2LDE2LDEsNDcsMTddLFsxMiwxNTEsMTIxLDcsMTUyLDEyMl0sWzEyLDc1LDQ3LDI2LDc2LDQ4XSxbMzksNTQsMjQsMTQsNTUsMjVdLFsyMiw0NSwxNSw0MSw0NiwxNl0sWzYsMTUxLDEyMSwxNCwxNTIsMTIyXSxbNiw3NSw0NywzNCw3Niw0OF0sWzQ2LDU0LDI0LDEwLDU1LDI1XSxbMiw0NSwxNSw2NCw0NiwxNl0sWzE3LDE1MiwxMjIsNCwxNTMsMTIzXSxbMjksNzQsNDYsMTQsNzUsNDddLFs0OSw1NCwyNCwxMCw1NSwyNV0sWzI0LDQ1LDE1LDQ2LDQ2LDE2XSxbNCwxNTIsMTIyLDE4LDE1MywxMjNdLFsxMyw3NCw0NiwzMiw3NSw0N10sWzQ4LDU0LDI0LDE0LDU1LDI1XSxbNDIsNDUsMTUsMzIsNDYsMTZdLFsyMCwxNDcsMTE3LDQsMTQ4LDExOF0sWzQwLDc1LDQ3LDcsNzYsNDhdLFs0Myw1NCwyNCwyMiw1NSwyNV0sWzEwLDQ1LDE1LDY3LDQ2LDE2XSxbMTksMTQ4LDExOCw2LDE0OSwxMTldLFsxOCw3NSw0NywzMSw3Niw0OF0sWzM0LDU0LDI0LDM0LDU1LDI1XSxbMjAsNDUsMTUsNjEsNDYsMTZdXSxqLmdldFJTQmxvY2tzPWZ1bmN0aW9uKGEsYil7dmFyIGM9ai5nZXRSc0Jsb2NrVGFibGUoYSxiKTtpZih2b2lkIDA9PWMpdGhyb3cgbmV3IEVycm9yKCJiYWQgcnMgYmxvY2sgQCB0eXBlTnVtYmVyOiIrYSsiL2Vycm9yQ29ycmVjdExldmVsOiIrYik7Zm9yKHZhciBkPWMubGVuZ3RoLzMsZT1bXSxmPTA7ZD5mO2YrKylmb3IodmFyIGc9Y1szKmYrMF0saD1jWzMqZisxXSxpPWNbMypmKzJdLGs9MDtnPms7aysrKWUucHVzaChuZXcgaihoLGkpKTtyZXR1cm4gZX0sai5nZXRSc0Jsb2NrVGFibGU9ZnVuY3Rpb24oYSxiKXtzd2l0Y2goYil7Y2FzZSBkLkw6cmV0dXJuIGouUlNfQkxPQ0tfVEFCTEVbNCooYS0xKSswXTtjYXNlIGQuTTpyZXR1cm4gai5SU19CTE9DS19UQUJMRVs0KihhLTEpKzFdO2Nhc2UgZC5ROnJldHVybiBqLlJTX0JMT0NLX1RBQkxFWzQqKGEtMSkrMl07Y2FzZSBkLkg6cmV0dXJuIGouUlNfQkxPQ0tfVEFCTEVbNCooYS0xKSszXTtkZWZhdWx0OnJldHVybiB2b2lkIDB9fSxrLnByb3RvdHlwZT17Z2V0OmZ1bmN0aW9uKGEpe3ZhciBiPU1hdGguZmxvb3IoYS84KTtyZXR1cm4gMT09KDEmdGhpcy5idWZmZXJbYl0+Pj43LWElOCl9LHB1dDpmdW5jdGlvbihhLGIpe2Zvcih2YXIgYz0wO2I+YztjKyspdGhpcy5wdXRCaXQoMT09KDEmYT4+PmItYy0xKSl9LGdldExlbmd0aEluQml0czpmdW5jdGlvbigpe3JldHVybiB0aGlzLmxlbmd0aH0scHV0Qml0OmZ1bmN0aW9uKGEpe3ZhciBiPU1hdGguZmxvb3IodGhpcy5sZW5ndGgvOCk7dGhpcy5idWZmZXIubGVuZ3RoPD1iJiZ0aGlzLmJ1ZmZlci5wdXNoKDApLGEmJih0aGlzLmJ1ZmZlcltiXXw9MTI4Pj4+dGhpcy5sZW5ndGglOCksdGhpcy5sZW5ndGgrK319O3ZhciBsPVtbMTcsMTQsMTEsN10sWzMyLDI2LDIwLDE0XSxbNTMsNDIsMzIsMjRdLFs3OCw2Miw0NiwzNF0sWzEwNiw4NCw2MCw0NF0sWzEzNCwxMDYsNzQsNThdLFsxNTQsMTIyLDg2LDY0XSxbMTkyLDE1MiwxMDgsODRdLFsyMzAsMTgwLDEzMCw5OF0sWzI3MSwyMTMsMTUxLDExOV0sWzMyMSwyNTEsMTc3LDEzN10sWzM2NywyODcsMjAzLDE1NV0sWzQyNSwzMzEsMjQxLDE3N10sWzQ1OCwzNjIsMjU4LDE5NF0sWzUyMCw0MTIsMjkyLDIyMF0sWzU4Niw0NTAsMzIyLDI1MF0sWzY0NCw1MDQsMzY0LDI4MF0sWzcxOCw1NjAsMzk0LDMxMF0sWzc5Miw2MjQsNDQyLDMzOF0sWzg1OCw2NjYsNDgyLDM4Ml0sWzkyOSw3MTEsNTA5LDQwM10sWzEwMDMsNzc5LDU2NSw0MzldLFsxMDkxLDg1Nyw2MTEsNDYxXSxbMTE3MSw5MTEsNjYxLDUxMV0sWzEyNzMsOTk3LDcxNSw1MzVdLFsxMzY3LDEwNTksNzUxLDU5M10sWzE0NjUsMTEyNSw4MDUsNjI1XSxbMTUyOCwxMTkwLDg2OCw2NThdLFsxNjI4LDEyNjQsOTA4LDY5OF0sWzE3MzIsMTM3MCw5ODIsNzQyXSxbMTg0MCwxNDUyLDEwMzAsNzkwXSxbMTk1MiwxNTM4LDExMTIsODQyXSxbMjA2OCwxNjI4LDExNjgsODk4XSxbMjE4OCwxNzIyLDEyMjgsOTU4XSxbMjMwMywxODA5LDEyODMsOTgzXSxbMjQzMSwxOTExLDEzNTEsMTA1MV0sWzI1NjMsMTk4OSwxNDIzLDEwOTNdLFsyNjk5LDIwOTksMTQ5OSwxMTM5XSxbMjgwOSwyMjEzLDE1NzksMTIxOV0sWzI5NTMsMjMzMSwxNjYzLDEyNzNdXSxvPWZ1bmN0aW9uKCl7dmFyIGE9ZnVuY3Rpb24oYSxiKXt0aGlzLl9lbD1hLHRoaXMuX2h0T3B0aW9uPWJ9O3JldHVybiBhLnByb3RvdHlwZS5kcmF3PWZ1bmN0aW9uKGEpe2Z1bmN0aW9uIGcoYSxiKXt2YXIgYz1kb2N1bWVudC5jcmVhdGVFbGVtZW50TlMoImh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIixhKTtmb3IodmFyIGQgaW4gYiliLmhhc093blByb3BlcnR5KGQpJiZjLnNldEF0dHJpYnV0ZShkLGJbZF0pO3JldHVybiBjfXZhciBiPXRoaXMuX2h0T3B0aW9uLGM9dGhpcy5fZWwsZD1hLmdldE1vZHVsZUNvdW50KCk7TWF0aC5mbG9vcihiLndpZHRoL2QpLE1hdGguZmxvb3IoYi5oZWlnaHQvZCksdGhpcy5jbGVhcigpO3ZhciBoPWcoInN2ZyIse3ZpZXdCb3g6IjAgMCAiK1N0cmluZyhkKSsiICIrU3RyaW5nKGQpLHdpZHRoOiIxMDAlIixoZWlnaHQ6IjEwMCUiLGZpbGw6Yi5jb2xvckxpZ2h0fSk7aC5zZXRBdHRyaWJ1dGVOUygiaHR0cDovL3d3dy53My5vcmcvMjAwMC94bWxucy8iLCJ4bWxuczp4bGluayIsImh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiKSxjLmFwcGVuZENoaWxkKGgpLGguYXBwZW5kQ2hpbGQoZygicmVjdCIse2ZpbGw6Yi5jb2xvckRhcmssd2lkdGg6IjEiLGhlaWdodDoiMSIsaWQ6InRlbXBsYXRlIn0pKTtmb3IodmFyIGk9MDtkPmk7aSsrKWZvcih2YXIgaj0wO2Q+ajtqKyspaWYoYS5pc0RhcmsoaSxqKSl7dmFyIGs9ZygidXNlIix7eDpTdHJpbmcoaSkseTpTdHJpbmcoail9KTtrLnNldEF0dHJpYnV0ZU5TKCJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiwiaHJlZiIsIiN0ZW1wbGF0ZSIpLGguYXBwZW5kQ2hpbGQoayl9fSxhLnByb3RvdHlwZS5jbGVhcj1mdW5jdGlvbigpe2Zvcig7dGhpcy5fZWwuaGFzQ2hpbGROb2RlcygpOyl0aGlzLl9lbC5yZW1vdmVDaGlsZCh0aGlzLl9lbC5sYXN0Q2hpbGQpfSxhfSgpLHA9InN2ZyI9PT1kb2N1bWVudC5kb2N1bWVudEVsZW1lbnQudGFnTmFtZS50b0xvd2VyQ2FzZSgpLHE9cD9vOm0oKT9mdW5jdGlvbigpe2Z1bmN0aW9uIGEoKXt0aGlzLl9lbEltYWdlLnNyYz10aGlzLl9lbENhbnZhcy50b0RhdGFVUkwoImltYWdlL3BuZyIpLHRoaXMuX2VsSW1hZ2Uuc3R5bGUuZGlzcGxheT0iYmxvY2siLHRoaXMuX2VsQ2FudmFzLnN0eWxlLmRpc3BsYXk9Im5vbmUifWZ1bmN0aW9uIGQoYSxiKXt2YXIgYz10aGlzO2lmKGMuX2ZGYWlsPWIsYy5fZlN1Y2Nlc3M9YSxudWxsPT09Yy5fYlN1cHBvcnREYXRhVVJJKXt2YXIgZD1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCJpbWciKSxlPWZ1bmN0aW9uKCl7Yy5fYlN1cHBvcnREYXRhVVJJPSExLGMuX2ZGYWlsJiZfZkZhaWwuY2FsbChjKX0sZj1mdW5jdGlvbigpe2MuX2JTdXBwb3J0RGF0YVVSST0hMCxjLl9mU3VjY2VzcyYmYy5fZlN1Y2Nlc3MuY2FsbChjKX07cmV0dXJuIGQub25hYm9ydD1lLGQub25lcnJvcj1lLGQub25sb2FkPWYsZC5zcmM9ImRhdGE6aW1hZ2UvZ2lmO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBQVVBQUFBRkNBWUFBQUNOYnlibEFBQUFIRWxFUVZRSTEyUDQvLzgvdzM4R0lBWERJQktFMERIeGdsak5CQUFPOVRYTDBZNE9Id0FBQUFCSlJVNUVya0pnZ2c9PSIsdm9pZCAwfWMuX2JTdXBwb3J0RGF0YVVSST09PSEwJiZjLl9mU3VjY2Vzcz9jLl9mU3VjY2Vzcy5jYWxsKGMpOmMuX2JTdXBwb3J0RGF0YVVSST09PSExJiZjLl9mRmFpbCYmYy5fZkZhaWwuY2FsbChjKX1pZih0aGlzLl9hbmRyb2lkJiZ0aGlzLl9hbmRyb2lkPD0yLjEpe3ZhciBiPTEvd2luZG93LmRldmljZVBpeGVsUmF0aW8sYz1DYW52YXNSZW5kZXJpbmdDb250ZXh0MkQucHJvdG90eXBlLmRyYXdJbWFnZTtDYW52YXNSZW5kZXJpbmdDb250ZXh0MkQucHJvdG90eXBlLmRyYXdJbWFnZT1mdW5jdGlvbihhLGQsZSxmLGcsaCxpLGope2lmKCJub2RlTmFtZSJpbiBhJiYvaW1nL2kudGVzdChhLm5vZGVOYW1lKSlmb3IodmFyIGw9YXJndW1lbnRzLmxlbmd0aC0xO2w+PTE7bC0tKWFyZ3VtZW50c1tsXT1hcmd1bWVudHNbbF0qYjtlbHNlInVuZGVmaW5lZCI9PXR5cGVvZiBqJiYoYXJndW1lbnRzWzFdKj1iLGFyZ3VtZW50c1syXSo9Yixhcmd1bWVudHNbM10qPWIsYXJndW1lbnRzWzRdKj1iKTtjLmFwcGx5KHRoaXMsYXJndW1lbnRzKX19dmFyIGU9ZnVuY3Rpb24oYSxiKXt0aGlzLl9iSXNQYWludGVkPSExLHRoaXMuX2FuZHJvaWQ9bigpLHRoaXMuX2h0T3B0aW9uPWIsdGhpcy5fZWxDYW52YXM9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgiY2FudmFzIiksdGhpcy5fZWxDYW52YXMud2lkdGg9Yi53aWR0aCx0aGlzLl9lbENhbnZhcy5oZWlnaHQ9Yi5oZWlnaHQsYS5hcHBlbmRDaGlsZCh0aGlzLl9lbENhbnZhcyksdGhpcy5fZWw9YSx0aGlzLl9vQ29udGV4dD10aGlzLl9lbENhbnZhcy5nZXRDb250ZXh0KCIyZCIpLHRoaXMuX2JJc1BhaW50ZWQ9ITEsdGhpcy5fZWxJbWFnZT1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCJpbWciKSx0aGlzLl9lbEltYWdlLnN0eWxlLmRpc3BsYXk9Im5vbmUiLHRoaXMuX2VsLmFwcGVuZENoaWxkKHRoaXMuX2VsSW1hZ2UpLHRoaXMuX2JTdXBwb3J0RGF0YVVSST1udWxsfTtyZXR1cm4gZS5wcm90b3R5cGUuZHJhdz1mdW5jdGlvbihhKXt2YXIgYj10aGlzLl9lbEltYWdlLGM9dGhpcy5fb0NvbnRleHQsZD10aGlzLl9odE9wdGlvbixlPWEuZ2V0TW9kdWxlQ291bnQoKSxmPWQud2lkdGgvZSxnPWQuaGVpZ2h0L2UsaD1NYXRoLnJvdW5kKGYpLGk9TWF0aC5yb3VuZChnKTtiLnN0eWxlLmRpc3BsYXk9Im5vbmUiLHRoaXMuY2xlYXIoKTtmb3IodmFyIGo9MDtlPmo7aisrKWZvcih2YXIgaz0wO2U+aztrKyspe3ZhciBsPWEuaXNEYXJrKGosayksbT1rKmYsbj1qKmc7Yy5zdHJva2VTdHlsZT1sP2QuY29sb3JEYXJrOmQuY29sb3JMaWdodCxjLmxpbmVXaWR0aD0xLGMuZmlsbFN0eWxlPWw/ZC5jb2xvckRhcms6ZC5jb2xvckxpZ2h0LGMuZmlsbFJlY3QobSxuLGYsZyksYy5zdHJva2VSZWN0KE1hdGguZmxvb3IobSkrLjUsTWF0aC5mbG9vcihuKSsuNSxoLGkpLGMuc3Ryb2tlUmVjdChNYXRoLmNlaWwobSktLjUsTWF0aC5jZWlsKG4pLS41LGgsaSl9dGhpcy5fYklzUGFpbnRlZD0hMH0sZS5wcm90b3R5cGUubWFrZUltYWdlPWZ1bmN0aW9uKCl7dGhpcy5fYklzUGFpbnRlZCYmZC5jYWxsKHRoaXMsYSl9LGUucHJvdG90eXBlLmlzUGFpbnRlZD1mdW5jdGlvbigpe3JldHVybiB0aGlzLl9iSXNQYWludGVkfSxlLnByb3RvdHlwZS5jbGVhcj1mdW5jdGlvbigpe3RoaXMuX29Db250ZXh0LmNsZWFyUmVjdCgwLDAsdGhpcy5fZWxDYW52YXMud2lkdGgsdGhpcy5fZWxDYW52YXMuaGVpZ2h0KSx0aGlzLl9iSXNQYWludGVkPSExfSxlLnByb3RvdHlwZS5yb3VuZD1mdW5jdGlvbihhKXtyZXR1cm4gYT9NYXRoLmZsb29yKDFlMyphKS8xZTM6YX0sZX0oKTpmdW5jdGlvbigpe3ZhciBhPWZ1bmN0aW9uKGEsYil7dGhpcy5fZWw9YSx0aGlzLl9odE9wdGlvbj1ifTtyZXR1cm4gYS5wcm90b3R5cGUuZHJhdz1mdW5jdGlvbihhKXtmb3IodmFyIGI9dGhpcy5faHRPcHRpb24sYz10aGlzLl9lbCxkPWEuZ2V0TW9kdWxlQ291bnQoKSxlPU1hdGguZmxvb3IoYi53aWR0aC9kKSxmPU1hdGguZmxvb3IoYi5oZWlnaHQvZCksZz1bJzx0YWJsZSBzdHlsZT0iYm9yZGVyOjA7Ym9yZGVyLWNvbGxhcHNlOmNvbGxhcHNlOyI+J10saD0wO2Q+aDtoKyspe2cucHVzaCgiPHRyPiIpO2Zvcih2YXIgaT0wO2Q+aTtpKyspZy5wdXNoKCc8dGQgc3R5bGU9ImJvcmRlcjowO2JvcmRlci1jb2xsYXBzZTpjb2xsYXBzZTtwYWRkaW5nOjA7bWFyZ2luOjA7d2lkdGg6JytlKyJweDtoZWlnaHQ6IitmKyJweDtiYWNrZ3JvdW5kLWNvbG9yOiIrKGEuaXNEYXJrKGgsaSk/Yi5jb2xvckRhcms6Yi5jb2xvckxpZ2h0KSsnOyI+PC90ZD4nKTtnLnB1c2goIjwvdHI+Iil9Zy5wdXNoKCI8L3RhYmxlPiIpLGMuaW5uZXJIVE1MPWcuam9pbigiIik7dmFyIGo9Yy5jaGlsZE5vZGVzWzBdLGs9KGIud2lkdGgtai5vZmZzZXRXaWR0aCkvMixsPShiLmhlaWdodC1qLm9mZnNldEhlaWdodCkvMjtrPjAmJmw+MCYmKGouc3R5bGUubWFyZ2luPWwrInB4ICIraysicHgiKX0sYS5wcm90b3R5cGUuY2xlYXI9ZnVuY3Rpb24oKXt0aGlzLl9lbC5pbm5lckhUTUw9IiJ9LGF9KCk7UVJDb2RlPWZ1bmN0aW9uKGEsYil7aWYodGhpcy5faHRPcHRpb249e3dpZHRoOjI1NixoZWlnaHQ6MjU2LHR5cGVOdW1iZXI6NCxjb2xvckRhcms6IiMwMDAwMDAiLGNvbG9yTGlnaHQ6IiNmZmZmZmYiLGNvcnJlY3RMZXZlbDpkLkh9LCJzdHJpbmciPT10eXBlb2YgYiYmKGI9e3RleHQ6Yn0pLGIpZm9yKHZhciBjIGluIGIpdGhpcy5faHRPcHRpb25bY109YltjXTsic3RyaW5nIj09dHlwZW9mIGEmJihhPWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGEpKSx0aGlzLl9hbmRyb2lkPW4oKSx0aGlzLl9lbD1hLHRoaXMuX29RUkNvZGU9bnVsbCx0aGlzLl9vRHJhd2luZz1uZXcgcSh0aGlzLl9lbCx0aGlzLl9odE9wdGlvbiksdGhpcy5faHRPcHRpb24udGV4dCYmdGhpcy5tYWtlQ29kZSh0aGlzLl9odE9wdGlvbi50ZXh0KX0sUVJDb2RlLnByb3RvdHlwZS5tYWtlQ29kZT1mdW5jdGlvbihhKXt0aGlzLl9vUVJDb2RlPW5ldyBiKHIoYSx0aGlzLl9odE9wdGlvbi5jb3JyZWN0TGV2ZWwpLHRoaXMuX2h0T3B0aW9uLmNvcnJlY3RMZXZlbCksdGhpcy5fb1FSQ29kZS5hZGREYXRhKGEpLHRoaXMuX29RUkNvZGUubWFrZSgpLHRoaXMuX2VsLnRpdGxlPWEsdGhpcy5fb0RyYXdpbmcuZHJhdyh0aGlzLl9vUVJDb2RlKSx0aGlzLm1ha2VJbWFnZSgpfSxRUkNvZGUucHJvdG90eXBlLm1ha2VJbWFnZT1mdW5jdGlvbigpeyJmdW5jdGlvbiI9PXR5cGVvZiB0aGlzLl9vRHJhd2luZy5tYWtlSW1hZ2UmJighdGhpcy5fYW5kcm9pZHx8dGhpcy5fYW5kcm9pZD49MykmJnRoaXMuX29EcmF3aW5nLm1ha2VJbWFnZSgpfSxRUkNvZGUucHJvdG90eXBlLmNsZWFyPWZ1bmN0aW9uKCl7dGhpcy5fb0RyYXdpbmcuY2xlYXIoKX0sUVJDb2RlLkNvcnJlY3RMZXZlbD1kfSgpOw=="></script>
+<style>
+  :root{
+    --blue:#39B1D1; --lime:#D6FB61; --orange:#F6850C; --red:#DE3E3E;
+    --bg:var(--lime); --surface:#ffffff; --surface2:#e6f6fa; --ink:#0a0a0a; --muted:#2e4a12;
+    --line:#0a0a0a; --soft-line:#7fc9de; --edge:#0a0a0a; --mid:var(--blue);
+    --inv:var(--red); --inv-ink:#ffffff; --inv-muted:#ffe3e3;
+    --code:#06303d; --code-ink:#ffffff; --dot:rgba(10,90,115,.28);
+    --shadow:2px 2px 0 var(--edge),4px 4px 0 var(--edge),6px 6px 0 var(--edge),8px 8px 0 var(--edge),16px 22px 28px rgba(0,0,0,.20);
+    --shadow-sm:1px 1px 0 var(--edge),2px 2px 0 var(--edge),3px 3px 0 var(--edge),4px 4px 0 var(--edge),8px 12px 16px rgba(0,0,0,.16);
+    --btn-edge:0 6px 0 var(--edge),0 10px 14px rgba(0,0,0,.22);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#052e3d; --surface:#0a455c; --surface2:#0e5a75; --ink:#ffffff; --muted:#d9f1f8;
+      --line:#0a0a0a; --soft-line:#39B1D1; --edge:#0a0a0a; --mid:var(--orange);
+      --inv:var(--lime); --inv-ink:#0a0a0a; --inv-muted:#334d00;
+      --code:#021a23; --code-ink:#ffffff; --dot:rgba(214,251,97,.25);
+      --shadow:2px 2px 0 var(--edge),4px 4px 0 var(--edge),6px 6px 0 var(--edge),8px 8px 0 var(--edge),16px 22px 28px rgba(0,0,0,.65);
+      --shadow-sm:1px 1px 0 var(--edge),2px 2px 0 var(--edge),3px 3px 0 var(--edge),4px 4px 0 var(--edge),8px 12px 16px rgba(0,0,0,.55);
+      --btn-edge:0 6px 0 var(--edge),0 10px 14px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Nunito",system-ui,sans-serif;font-size:17px;line-height:1.55;
+    background-image:radial-gradient(var(--dot) 1.9px, transparent 2px);
+    background-size:24px 24px;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px 70px}
+  a{color:var(--ink)}
+  h1,h2,h3,h4{font-family:"Baloo 2","Nunito",sans-serif;line-height:1.12;margin:0;letter-spacing:0}
+  p{margin:0}
+  .mono{font-family:"IBM Plex Mono",monospace;font-size:.92em}
+
+  /* ---------- top nav: floating slab ---------- */
+  .topnav{position:sticky;top:10px;z-index:40;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    background:linear-gradient(180deg,var(--surface),var(--surface2));
+    border:2.5px solid var(--line);border-radius:999px;
+    box-shadow:var(--shadow-sm);padding:8px 10px 8px 16px;margin-top:14px}
+  .topnav .brand{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.12rem;margin-right:auto}
+  .topnav a{text-decoration:none;color:var(--ink);font-weight:800;font-size:.92rem;
+    padding:8px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;
+    transition:transform .12s,background .12s,color .12s}
+  .topnav a:hover{background:var(--orange);color:#0a0a0a;transform:translateY(-1px)}
+  .topnav a.cta{background:var(--lime);border:2px solid var(--line);color:#0a0a0a;
+    box-shadow:0 4px 0 var(--edge)}
+  .topnav a.cta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:34px 0 8px;perspective:1200px}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#0a0a0a;
+    border:2.5px solid var(--line);font-weight:800;font-size:.85rem;padding:6px 14px;border-radius:999px;
+    transform:rotate(-1.2deg);box-shadow:var(--shadow-sm)}
+  h1{font-size:clamp(2.6rem,6.4vw,4.3rem);font-weight:800;margin:18px 0 12px;
+    text-shadow:2px 2px 0 var(--mid),4px 4px 0 var(--mid)}
+  h1 .hl{background:linear-gradient(180deg,var(--orange),var(--red));color:#0a0a0a;padding:0 .18em;border-radius:.28em;
+    box-decoration-break:clone;-webkit-box-decoration-break:clone;display:inline-block;transform:rotate(-1.4deg);
+    text-shadow:none;box-shadow:3px 3px 0 var(--blue),6px 6px 0 var(--edge),10px 14px 18px rgba(0,0,0,.25)}
+  .lede{font-size:1.16rem;color:var(--muted);max-width:32em;font-weight:600}
+  .lede strong{color:var(--ink)}
+  .story{display:flex;align-items:stretch;gap:10px;margin:26px 0 4px;flex-wrap:wrap}
+  .story-step{flex:1 1 130px;background:linear-gradient(180deg,var(--surface),var(--surface2));
+    border:2.5px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow-sm);padding:14px;text-align:center;
+    transition:transform .15s,box-shadow .15s}
+  .story-step:hover{transform:translate(-2px,-5px) rotate(-.6deg);
+    box-shadow:2px 2px 0 var(--edge),4px 4px 0 var(--edge),6px 6px 0 var(--edge),12px 16px 20px rgba(0,0,0,.2)}
+  .story-step .face{font-size:2.1rem;line-height:1;display:block;margin-bottom:6px;
+    color:var(--red)}
+  .story-step b{font-family:"Baloo 2",sans-serif;font-size:1.08rem;display:block}
+  .story-step span{font-size:.86rem;color:var(--muted);font-weight:600}
+  .story-step.s1{background:linear-gradient(180deg,#ffffff,#eefcc8);color:#0a0a0a}
+  .story-step.s1 span{color:#3d5200}
+  .story-step.s2{background:linear-gradient(180deg,var(--orange),var(--red));color:#0a0a0a;transform:translateY(-6px) rotate(.8deg)}
+  .story-step.s2 .face{color:var(--lime)}
+  .story-step.s2 span{color:#2b0d00}
+  .story-step.s2:hover{transform:translate(-2px,-11px) rotate(0deg)}
+  .story-step.s3{background:linear-gradient(180deg,var(--blue),#5fc3de);color:#0a0a0a}
+  .story-step.s3 span{color:#06303d}
+  .story-step.s3 .face{color:#0a0a0a}
+  .story-arrow{align-self:center;font-size:1.5rem;font-weight:900;color:var(--ink);
+    color:var(--red)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:11px 22px;border-radius:999px;
+    border:2.5px solid var(--line);
+    background:linear-gradient(180deg,#ffffff,var(--lime));color:#0a0a0a;
+    font-weight:900;font-size:1.02rem;text-decoration:none;
+    box-shadow:var(--btn-edge);transition:transform .1s,box-shadow .1s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--edge),0 14px 18px rgba(0,0,0,.22)}
+  .btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--edge),0 4px 6px rgba(0,0,0,.2)}
+  .btn.primary{background:linear-gradient(180deg,var(--orange),var(--red));color:#0a0a0a}
+  .built-with{margin-top:18px;font-size:.9rem;color:var(--muted);font-weight:700}
+
+  .poster{background:linear-gradient(180deg,var(--surface),var(--surface2));
+    border:2.5px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+    padding:24px;text-align:center;position:relative;
+    transform:rotateY(-7deg) rotateX(2deg) rotate(1.4deg);
+    transition:transform .25s}
+  .poster:hover{transform:rotateY(0) rotateX(0) rotate(0) translateY(-4px)}
+  .poster::before{content:"";position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-3deg);
+    width:110px;height:28px;border-radius:3px;border:2px solid var(--line);
+    background:repeating-linear-gradient(-45deg,var(--blue) 0 10px,var(--lime) 10px 20px)}
+  .poster h3{font-size:1.45rem;font-weight:800}
+  .poster p{color:var(--muted);font-size:.94rem;margin:4px 0 14px;font-weight:600}
+  .qr-box{width:196px;height:196px;margin:0 auto;background:#fff;border-radius:16px;padding:12px;
+    display:grid;place-items:center;border:2.5px solid #0a0a0a;
+    box-shadow:inset 0 3px 8px rgba(0,0,0,.18),5px 5px 0 var(--blue),8px 8px 0 var(--edge)}
+  .qr-box img,.qr-box canvas{width:170px!important;height:170px!important}
+  .poster .loc{margin-top:14px;font-weight:900;font-size:1.02rem;color:var(--ink)}
+  .poster .loc span{background:var(--lime);color:#0a0a0a;border:2px solid #0a0a0a;padding:2px 10px;border-radius:999px}
+  .poster small{color:var(--muted);font-weight:600}
+
+  /* who does what */
+  .who{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:42px 0 6px}
+  .who-card{background:linear-gradient(180deg,var(--surface),var(--surface2));
+    border:2.5px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow-sm);padding:20px;transition:transform .15s,box-shadow .15s}
+  .who-card:hover{transform:translate(-2px,-5px) rotate(-.5deg);
+    box-shadow:2px 2px 0 var(--edge),4px 4px 0 var(--edge),6px 6px 0 var(--edge),12px 16px 20px rgba(0,0,0,.2)}
+  .who-card:nth-child(1){background:linear-gradient(180deg,#ffffff,#eefcc8);color:#0a0a0a}
+  .who-card:nth-child(1) p{color:#3d5200}
+  .who-card:nth-child(2){background:linear-gradient(180deg,var(--orange),var(--red));color:#0a0a0a}
+  .who-card:nth-child(3){background:linear-gradient(180deg,#ffffff,#d9f1f8);color:#0a0a0a}
+  .who-card:nth-child(3) p{color:#06303d}
+  .who-card:nth-child(2) p{color:#2b0d00}
+  .who-card .face{line-height:1;color:var(--red)}
+  .who-card:nth-child(2) .face{color:var(--lime)}
+  .who-card:nth-child(3) .face{color:var(--red)}
+  .who-card h4{font-size:1.22rem;margin:8px 0 5px}
+  .who-card p{font-size:.96rem;color:var(--muted);font-weight:600}
+  .who-card .tool{margin-top:12px;display:inline-block;font-size:.78rem;font-weight:900;
+    background:var(--surface);color:var(--ink);border:2px solid var(--line);
+    padding:3px 11px;border-radius:999px;box-shadow:2px 2px 0 var(--edge)}
+  .who-card:nth-child(1) .tool{background:var(--lime);color:#0a0a0a}
+  .who-card:nth-child(3) .tool{background:var(--red);color:#fff}
+  .who-card:nth-child(2) .tool{background:var(--lime);color:#0a0a0a;border-color:#0a0a0a;box-shadow:2px 2px 0 #0a0a0a}
+
+  section{margin-top:58px;scroll-margin-top:84px}
+  .sec-head{max-width:44em;margin-bottom:22px}
+  .sec-head h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;
+    text-shadow:2px 2px 0 var(--blue),4px 4px 0 rgba(0,0,0,.18)}
+  .sec-head p{color:var(--muted);margin-top:8px;font-size:1.05rem;font-weight:600}
+
+  /* ---------- demo ---------- */
+  .demo-grid{display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start}
+  .phone{background:linear-gradient(160deg,var(--blue),var(--orange) 45%,var(--red) 90%);
+    border:2.5px solid var(--line);border-radius:40px;box-shadow:var(--shadow);
+    padding:12px;position:sticky;top:84px;transform:rotate(-.7deg);
+    transition:transform .25s}
+  .phone:hover,.phone:focus-within{transform:rotate(0)}
+  .phone-screen{border-radius:30px;overflow:hidden;background:var(--surface2);
+    box-shadow:inset 0 2px 10px rgba(0,0,0,.25)}
+  .app-bar{background:linear-gradient(180deg,var(--orange),var(--red));color:#0a0a0a;padding:18px}
+  .app-bar .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .app-bar h3{font-size:1.35rem;font-weight:800}
+  .app-bar p{font-size:.9rem;opacity:.85;font-weight:700}
+  .scan-pill{background:var(--lime);border:2px solid #0a0a0a;color:#0a0a0a;border-radius:999px;
+    padding:6px 13px;font-size:.82rem;font-weight:900;min-height:38px;white-space:nowrap;
+    box-shadow:0 4px 0 #0a0a0a;transition:transform .1s,box-shadow .1s}
+  .scan-pill:active{transform:translateY(3px);box-shadow:0 1px 0 #0a0a0a}
+  .loc-banner{margin:14px 14px 0;background:var(--surface);color:var(--ink);
+    border:2.5px dashed var(--line);border-radius:16px;padding:11px 14px;
+    font-size:.95rem;font-weight:700;box-shadow:3px 3px 0 var(--mid)}
+  .loc-banner{background:linear-gradient(180deg,#ffffff,#eefcc8);color:#0a0a0a}
+  .loc-banner b{background:var(--red);color:#fff;padding:1px 8px;border-radius:8px}
+  .form{padding:16px 14px;display:grid;gap:15px}
+  label{font-size:.98rem;font-weight:900;display:grid;gap:7px}
+  label .hint{font-weight:700;color:var(--muted);font-size:.86rem}
+  input[type=text],input[type=tel],select,textarea{width:100%;min-height:50px;
+    border:2.5px solid var(--line);border-radius:14px;background:var(--surface);
+    padding:11px 13px;font-size:1rem;font-weight:600;color:var(--ink);
+    box-shadow:inset 0 3px 6px rgba(0,0,0,.12),3px 3px 0 var(--mid)}
+  input:focus,select:focus,textarea:focus{outline:3px solid var(--orange);outline-offset:1px}
+  textarea{min-height:80px;resize:vertical}
+  .cat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .cat{border:2.5px solid var(--line);background:linear-gradient(180deg,var(--surface),var(--surface2));
+    border-radius:16px;padding:10px 2px;font-size:.82rem;font-weight:900;min-height:66px;
+    display:grid;place-items:center;gap:2px;color:var(--ink);
+    box-shadow:0 4px 0 var(--edge);transition:transform .1s,box-shadow .1s,background .1s,color .1s}
+  .cat{color:#0a0a0a}
+  .cat:nth-child(1){background:linear-gradient(180deg,#ffffff,#d9f1f8)}
+  .cat:nth-child(2){background:linear-gradient(180deg,#ffffff,#ffe4cc)}
+  .cat:nth-child(3){background:linear-gradient(180deg,#ffffff,#eefcc8)}
+  .cat:nth-child(4){background:linear-gradient(180deg,#ffffff,#fbdcdc)}
+  .cat .face{line-height:1;color:var(--red)}
+  .cat:nth-child(2) .face{color:#c25e00}
+  .cat:nth-child(3) .face{color:var(--orange)}
+  .cat:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+  .cat[aria-pressed=true]{background:linear-gradient(180deg,var(--orange),var(--red));color:#0a0a0a;
+    outline:3px solid var(--lime);outline-offset:-6px;
+    transform:translateY(3px);box-shadow:0 1px 0 var(--edge),inset 0 2px 6px rgba(0,0,0,.6)}
+.cat[aria-pressed=true] .face{color:var(--lime)}
+  .photo-drop{border:2.5px dashed var(--orange);border-radius:16px;background:linear-gradient(180deg,#ffffff,#f2fde0);color:#0a0a0a;
+    padding:18px;text-align:center;cursor:pointer;min-height:104px;display:grid;place-items:center;gap:3px;
+    box-shadow:3px 3px 0 var(--mid)}
+  .photo-drop .face{line-height:1;color:var(--orange)}
+  .photo-drop b{font-size:1rem}
+  .photo-drop span{font-size:.85rem;color:#7a2e00;font-weight:700}
+  .photo-drop img{max-width:100%;max-height:180px;border-radius:12px;object-fit:cover;
+    border:2.5px solid var(--line)}
+  .photo-drop input{display:none}
+  .submit{width:100%;min-height:58px;border:2.5px solid var(--line);border-radius:999px;color:#0a0a0a;
+    font-weight:900;font-size:1.15rem;background:linear-gradient(180deg,#ecfd9a,var(--lime));
+    box-shadow:var(--btn-edge);transition:transform .1s,box-shadow .1s}
+  .submit:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--edge),0 14px 18px rgba(0,0,0,.25)}
+  .submit:active{transform:translateY(4px);box-shadow:0 2px 0 var(--edge)}
+  .submit:disabled{opacity:.55}
+  .success{padding:34px 22px;text-align:center;display:none;position:relative;overflow:hidden}
+  .success.show{display:block}
+  .success .tick{width:78px;height:78px;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,#ecfd9a,var(--lime) 68%);color:#0a0a0a;
+    border:2.5px solid var(--line);box-shadow:var(--shadow-sm);
+    display:grid;place-items:center;margin:0 auto 16px;font-size:2.2rem}
+  .success h3{font-size:1.55rem}
+  .success p{color:var(--muted);font-size:.98rem;margin-top:8px;font-weight:600}
+  .ticket-id{background:var(--lime)!important;color:#0a0a0a!important;border-color:#0a0a0a!important;font-family:"IBM Plex Mono",monospace;font-weight:600;
+    background:var(--surface);color:var(--ink);
+    border:2.5px dashed var(--line);display:inline-block;padding:8px 18px;
+    border-radius:999px;margin:16px 0;font-size:1.05rem;box-shadow:3px 3px 0 var(--mid)}
+  .again{width:100%;justify-content:center}
+  .confetti{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;pointer-events:none;
+    border:1px solid rgba(0,0,0,.35);
+    animation:fall 1.9s ease-in forwards}
+  @keyframes fall{to{transform:translateY(430px) rotate(560deg);opacity:0}}
+
+  /* robot run + backend */
+  .panel{background:linear-gradient(180deg,var(--surface),var(--surface2));
+    border:2.5px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:22px}
+  .panel h3{font-size:1.35rem;font-weight:800}
+  .panel .sub{color:var(--muted);font-size:.95rem;margin-top:4px;font-weight:600}
+  .run-steps{display:grid;margin-top:14px}
+  .run-step{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:start;padding:10px 0;position:relative}
+  .run-step:not(:last-child)::before{content:"";position:absolute;left:18px;top:48px;bottom:-6px;width:3px;
+    background:repeating-linear-gradient(180deg,var(--soft-line) 0 6px,transparent 6px 11px);border-radius:2px}
+  .run-step .ico{width:38px;height:38px;border-radius:50%;border:2.5px solid var(--soft-line);
+    background:var(--surface2);display:grid;place-items:center;font-size:.9rem;font-weight:900;
+    color:var(--muted);z-index:1;box-shadow:2px 2px 0 var(--mid)}
+  .run-step.done .ico{background:radial-gradient(circle at 32% 28%,var(--orange),var(--red) 72%);
+    border-color:var(--line);color:#0a0a0a}
+  .run-step.running .ico{border-color:var(--line);color:var(--ink);
+    background:repeating-linear-gradient(-45deg,var(--lime) 0 6px,var(--blue) 6px 12px);color:#0a0a0a;
+    animation:wiggle .5s infinite alternate}
+  @keyframes wiggle{from{transform:rotate(-7deg) scale(1.08)}to{transform:rotate(7deg) scale(1.08)}}
+  .run-step b{font-size:1rem;display:block}
+  .run-step span{font-size:.89rem;color:var(--muted);font-weight:600}
+  .run-step .tag{font-size:.72rem;font-weight:900;background:var(--lime);color:#0a0a0a;
+    border:2px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap;
+    box-shadow:2px 2px 0 var(--mid)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+  .kpi{border:2.5px solid var(--line);border-radius:18px;padding:13px;text-align:center;
+    background:linear-gradient(180deg,var(--surface),var(--surface2));box-shadow:var(--shadow-sm);
+    transition:transform .15s}
+  .kpi:hover{transform:translateY(-4px) rotate(-.6deg)}
+  .kpi:nth-child(1){background:linear-gradient(180deg,#5fc3de,var(--blue));color:#0a0a0a}
+  .kpi:nth-child(1) span{color:#06303d}
+  .kpi:nth-child(2){background:linear-gradient(180deg,#f9a94e,var(--orange));color:#0a0a0a}
+  .kpi:nth-child(2) span{color:#4a2600}
+  .kpi:nth-child(3){background:linear-gradient(180deg,#f06a6a,var(--red));color:#0a0a0a}
+  .kpi:nth-child(3) span{color:#2b0d00}
+  .kpi:nth-child(4){background:linear-gradient(180deg,#ecfd9a,var(--lime));color:#0a0a0a}
+  .kpi:nth-child(4) span{color:#3d5200}
+  .kpi b{font-family:"Baloo 2",sans-serif;font-size:1.9rem;font-weight:800;display:block;line-height:1.05}
+  .kpi span{font-size:.82rem;color:var(--muted);font-weight:900}
+  .filters{display:grid;grid-template-columns:1fr 180px;gap:10px;margin-bottom:13px}
+  .rows{display:grid;gap:11px}
+  .row-card{display:grid;grid-template-columns:54px 1fr auto;gap:13px;align-items:center;width:100%;text-align:left;
+    background:var(--surface);border:2.5px solid var(--soft-line);border-radius:18px;
+    padding:12px 14px;min-height:68px;color:var(--ink);
+    box-shadow:3px 3px 0 var(--mid);transition:transform .12s,box-shadow .12s,border-color .12s}
+  .row-card:hover{border-color:var(--line);transform:translate(-1px,-3px);
+    box-shadow:4px 5px 0 var(--edge)}
+  .row-card.sel{border-color:var(--line);background:linear-gradient(180deg,#ffffff,#d9f1f8);color:#0a0a0a;
+    outline:3px solid var(--lime);outline-offset:-7px;
+    box-shadow:var(--shadow-sm);transform:translate(-1px,-2px)}
+  .thumb{width:54px;height:54px;border-radius:14px;object-fit:cover;
+    background:linear-gradient(160deg,#eefcc8,#d9f1f8);color:var(--red);
+    border:2px solid var(--line);
+    display:grid;place-items:center}
+  img.thumb{display:block}
+  .row-card b{font-size:1rem;display:block}
+  .row-card .meta{font-size:.85rem;color:var(--muted);font-weight:600}
+  .status{font-size:.78rem;font-weight:900;padding:6px 12px;border-radius:999px;white-space:nowrap;
+    border:2.5px solid #0a0a0a;box-shadow:2px 2px 0 rgba(0,0,0,.35)}
+  .s-New{background:var(--blue);color:#0a0a0a}
+  .s-InProgress{background:var(--orange);color:#0a0a0a}
+  .s-Resolved{background:var(--lime);color:#0a0a0a}
+  .s-Escalated{background:var(--red);color:#fff;outline:2px dashed #0a0a0a;outline-offset:-6px}
+  .detail{margin-top:16px;border-top:2.5px dashed var(--soft-line);padding-top:18px;display:none}
+  .detail.show{display:block}
+  .detail-grid{display:grid;grid-template-columns:160px 1fr;gap:18px}
+  .detail img.big{width:160px;height:128px;object-fit:cover;border-radius:16px;
+    border:2.5px solid var(--line);box-shadow:var(--shadow-sm)}
+  .detail .no-photo{width:160px;height:128px;border-radius:16px;
+    background:repeating-linear-gradient(-45deg,#eefcc8 0 12px,#d9f1f8 12px 24px);color:var(--red);
+    border:2.5px solid var(--line);box-shadow:var(--shadow-sm);
+    display:grid;place-items:center}
+  .kv{display:grid;grid-template-columns:118px 1fr;gap:6px 12px;font-size:.96rem}
+  .kv dt{color:var(--muted);font-weight:800}.kv dd{margin:0;font-weight:700}
+  .detail-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+  .detail-actions select{width:auto;min-width:180px}
+  .act{min-height:48px;padding:9px 18px;border-radius:999px;border:2.5px solid var(--line);
+    background:linear-gradient(180deg,#ffffff,var(--lime));color:#0a0a0a;
+    font-weight:900;box-shadow:0 5px 0 var(--edge);transition:transform .1s,box-shadow .1s}
+  .act:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--edge)}
+  .act:active{transform:translateY(3px);box-shadow:0 2px 0 var(--edge)}
+  .act.go{background:linear-gradient(180deg,#5fc3de,var(--blue));color:#0a0a0a}
+  .act.warn{background:linear-gradient(180deg,#f06a6a,var(--red));color:#0a0a0a}
+  .empty{color:var(--muted);text-align:center;padding:28px 10px;font-size:1rem;font-weight:700}
+
+  /* QR maker */
+  .qr-grid{display:grid;grid-template-columns:1fr 330px;gap:28px;align-items:start;perspective:1100px}
+  .field-row{display:grid;gap:14px;margin-top:16px}
+  .note{background:linear-gradient(180deg,#ffffff,#eefcc8);color:#334d00;border:2.5px dashed var(--red);border-radius:16px;
+    padding:14px 16px;font-size:.93rem;color:var(--muted);margin-top:16px;font-weight:600;
+    box-shadow:3px 3px 0 var(--mid)}
+  .note b{color:var(--red)}
+  .mini-steps{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+  .mini-steps span{background:var(--surface);border:2.5px solid var(--line);
+    border-radius:999px;padding:5px 13px;font-size:.86rem;font-weight:900;
+    box-shadow:3px 3px 0 var(--edge)}
+  .mini-steps span:nth-child(1){background:var(--lime);color:#0a0a0a}
+  .mini-steps span:nth-child(2){background:var(--orange);color:#0a0a0a}
+  .mini-steps span:nth-child(3){background:var(--red);color:#fff}
+
+  /* guide */
+  details.guide{background:linear-gradient(180deg,var(--surface),var(--surface2));
+    border:2.5px solid var(--line);border-radius:22px;
+    margin-bottom:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
+  details.guide summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;gap:15px;align-items:center;min-height:60px}
+  details.guide summary::-webkit-details-marker{display:none}
+  .g-num{width:44px;height:44px;flex:none;border-radius:50%;color:#0a0a0a;
+    font-family:"Baloo 2",sans-serif;font-size:1.25rem;font-weight:800;display:grid;place-items:center;
+    border:2.5px solid var(--line);
+    background:radial-gradient(circle at 32% 28%,var(--orange),var(--red) 72%);
+    box-shadow:3px 3px 0 var(--mid)}
+  details.guide:nth-of-type(4n+2) .g-num{background:radial-gradient(circle at 32% 28%,#5fc3de,var(--blue) 75%);color:#0a0a0a}
+  details.guide:nth-of-type(4n+3) .g-num{background:radial-gradient(circle at 32% 28%,#f06a6a,var(--red) 75%);color:#0a0a0a}
+  details.guide:nth-of-type(4n) .g-num{background:radial-gradient(circle at 32% 28%,#ecfd9a,var(--lime) 75%);color:#0a0a0a}
+  details.guide summary h3{font-size:1.22rem;font-weight:800}
+  details.guide summary p{font-size:.92rem;color:var(--muted);font-weight:600}
+  details.guide summary .chev{margin-left:auto;color:var(--ink);font-size:1.5rem;font-weight:900;transition:transform .2s}
+  details.guide[open] summary .chev{transform:rotate(90deg)}
+  .g-body{padding:2px 22px 24px 79px}
+  .g-body p{color:var(--muted);font-size:.98rem;margin-bottom:12px;max-width:54em;font-weight:600}
+  .g-body p b,.g-body li b{color:var(--ink)}
+  .g-body ul,.g-body ol{margin:0 0 14px;padding-left:22px;color:var(--muted);font-size:.98rem;
+    display:grid;gap:7px;font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin-bottom:16px}
+  th,td{text-align:left;padding:10px;border-bottom:2px solid var(--soft-line);vertical-align:top;font-weight:600}
+  th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  td .mono{font-size:.85rem;color:var(--ink);font-weight:600;word-break:break-word;
+    background:var(--surface2);border:2px solid var(--line);
+    padding:1px 6px;border-radius:7px}
+  .code{position:relative;background:var(--code);border:2.5px solid var(--line);border-radius:16px;
+    padding:16px 17px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+  .code pre{margin:0;color:var(--code-ink);font-family:"IBM Plex Mono",monospace;font-size:.84rem;
+    white-space:pre-wrap;word-break:break-word;line-height:1.6;padding-right:78px}
+  .code .cap{color:var(--lime);font-size:.76rem;font-weight:600;display:block;margin-bottom:7px;
+    font-family:"IBM Plex Mono",monospace}
+  .copy{position:absolute;top:11px;right:11px;min-height:38px;padding:6px 14px;border-radius:999px;
+    border:2px solid #0a0a0a;background:linear-gradient(180deg,#ecfd9a,var(--lime));color:#0a0a0a;
+    font-size:.8rem;font-weight:900;box-shadow:0 4px 0 var(--blue);transition:transform .1s,box-shadow .1s}
+  .copy:active{transform:translateY(3px);box-shadow:0 1px 0 var(--blue)}
+  .flow-diagram{display:grid;max-width:700px}
+  .f-node{background:var(--surface);border:2.5px solid var(--soft-line);border-radius:16px;
+    padding:14px 17px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;
+    box-shadow:3px 3px 0 var(--mid)}
+  .f-node.trigger{border-color:var(--line);background:linear-gradient(180deg,var(--orange),var(--red));color:#0a0a0a}
+  .f-node.trigger span{color:#2b0d00}
+  .f-node b{font-size:1rem}
+  .f-node span{font-size:.89rem;color:var(--muted);grid-column:1/-1;font-weight:600}
+  .f-node .conn{font-size:.73rem;font-weight:900;padding:4px 10px;border-radius:999px;
+    background:var(--lime);color:#0a0a0a;border:2px solid var(--line);
+    white-space:nowrap;grid-column:auto;box-shadow:2px 2px 0 var(--mid)}
+  .f-node.trigger .conn{background:var(--lime);color:#0a0a0a;border-color:#0a0a0a}
+  .f-arrow{width:4px;height:24px;margin-left:36px;position:relative;border-radius:2px;
+    background:repeating-linear-gradient(180deg,var(--orange) 0 5px,transparent 5px 9px)}
+  .f-arrow::after{content:"";position:absolute;bottom:-1px;left:-5px;border:7px solid transparent;border-top-color:var(--orange)}
+  .branch{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .branch .f-node{height:100%}
+  .branch-label{font-size:.85rem;font-weight:900;color:var(--ink);margin:0 0 8px 2px}
+  .check-list{list-style:none;padding:0!important}
+  .check-list li{display:flex;gap:11px;align-items:flex-start}
+  .check-list .box{width:24px;height:24px;flex:none;border:2.5px solid var(--line);border-radius:8px;
+    background:linear-gradient(180deg,#ecfd9a,var(--lime));margin-top:2px;display:grid;place-items:center;
+    color:#0a0a0a;font-size:.82rem;font-weight:900;box-shadow:2px 2px 0 var(--mid)}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .mini-card{background:var(--surface);border:2.5px solid var(--soft-line);border-radius:18px;
+    padding:16px;box-shadow:3px 3px 0 var(--mid)}
+  .mini-card h4{margin:0 0 6px;font-size:1.05rem}
+  .mini-card p{font-size:.92rem;margin:0}
+
+  footer{margin-top:60px;border-top:2.5px dashed var(--soft-line);padding-top:22px;color:var(--muted);
+    font-size:.93rem;font-weight:700;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+  .toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,90px);background:linear-gradient(180deg,var(--orange),var(--red));color:#0a0a0a;
+    padding:13px 22px;border-radius:999px;border:2.5px solid var(--line);
+    font-weight:900;font-size:.95rem;transition:transform .3s;z-index:50;
+    max-width:92vw;text-align:center;box-shadow:var(--shadow-sm)}
+  .toast.show{transform:translate(-50%,0)}
+
+  @media (max-width:920px){
+    .hero-grid,.demo-grid,.qr-grid{grid-template-columns:1fr}
+    .poster{max-width:370px;margin:6px auto 0;width:100%}
+    .who{grid-template-columns:1fr}
+    .phone{position:static;max-width:430px;margin:0 auto;width:100%}
+    .g-body{padding-left:20px}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .topnav a{padding:8px 10px;font-size:.86rem}
+    .story-arrow{display:none}
+    .story-step{flex-basis:29%}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .filters{grid-template-columns:1fr}
+    .detail-grid{grid-template-columns:1fr}
+    .detail img.big,.detail .no-photo{width:100%;height:180px}
+    .branch,.two-col{grid-template-columns:1fr}
+    .row-card{grid-template-columns:48px 1fr}
+    .row-card .status{grid-column:2;justify-self:start}
+    .thumb{width:48px;height:48px}
+    .run-step{grid-template-columns:38px 1fr}
+    .run-step .tag{display:none}
+    th:nth-child(3),td:nth-child(3){display:none}
+  }
+
+  /* SVG icons (no emojis) */
+  .ic{width:1.12em;height:1.12em;flex:none;vertical-align:-.16em;fill:none;stroke:currentColor;
+    stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .face{display:grid;place-items:center}
+  .story-step .face .ic{width:40px;height:40px}
+  .who-card .face .ic{width:44px;height:44px}
+  .cat .face .ic{width:28px;height:28px}
+  .photo-drop .face .ic{width:40px;height:40px}
+  .thumb .ic{width:26px;height:26px}
+  .detail .no-photo .ic{width:46px;height:46px}
+  .success .tick .ic{width:40px;height:40px;stroke-width:3}
+  .check-list .box .ic{width:15px;height:15px;stroke-width:3.2}
+  .story-arrow .ic{width:28px;height:28px}
+  .brand{display:inline-flex;align-items:center;gap:9px}
+  .brand-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;
+    background:linear-gradient(160deg,var(--orange),var(--red));color:var(--lime);
+    border:2.5px solid var(--line);box-shadow:3px 3px 0 var(--blue);transform:rotate(-4deg)}
+  .brand-ic .ic{width:21px;height:21px}
+  .kpi span .ic{vertical-align:-.2em}
+  .run-step .ico .ic{width:19px;height:19px;stroke-width:3}
+  body::before{content:"";display:block;height:12px;border-bottom:2.5px solid #0a0a0a;
+    background:linear-gradient(90deg,var(--blue) 0 25%,var(--lime) 25% 50%,var(--orange) 50% 75%,var(--red) 75% 100%)}
+  footer .ic{color:var(--red)}
+  @media (prefers-color-scheme: dark){
+    .sec-head p,.built-with{color:#d9f1f8}
+    footer{color:#d9f1f8}
+    footer .ic{color:var(--lime)}
+    .story-arrow{color:var(--lime)}
+    .row-card.sel .meta{color:#06303d}
+    .note{color:#334d00}
+    input[type=text],input[type=tel],select,textarea{background:#ffffff;color:#0a0a0a}
+    .panel .sub,.g-body p,.g-body ul,.g-body ol{color:var(--muted)}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4.6 4.6 0 0 0-6.1 6L3 18l3 3 5.7-5.6a4.6 4.6 0 0 0 6-6.1L14 13l-3-3 3.7-3.7z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.7 5.3L18 10l-5.3 1.7L11 17l-1.7-5.3L4 10l5.3-1.7z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v14m-6-6 6 6 6-6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-3.8 3.8-5.5 7.5-5.5s6.7 1.7 7.5 5.5"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4"/><circle cx="12" cy="3" r="1" fill="currentColor"/><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M9 13h.01M15 13h.01M9.5 16.5h5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L9.8 22 19 10h-6.5z" fill="currentColor"/></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="11" rx="1.5"/><path d="M2.5 19h19"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9.5 4.5a2.5 2.5 0 0 1 5 0M9.5 11h5M9.5 15h5"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5M4 20h16"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3.5 13 6 5h12l2.5 8v5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/><path d="M3.5 13H9l1.5 2h3L15 13h5.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.6 3.2 5 5.4 5 10a5 5 0 0 1-10 0c0-2.1 1-3.8 2.2-5.4.4 1.4 1.2 2.4 2.8 3C11.6 8 11.6 5.4 12 3z"/></symbol>
+</defs></svg>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <nav class="topnav" aria-label="Jump to">
+    <span class="brand"><span class="brand-ic"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg></span>Quick QR</span>
+    <a href="#demo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Try it</a>
+    <a href="#qr-maker"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg> Make a poster</a>
+    <a class="cta" href="#guide"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg> Build it</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg> No app to download · No phone calls · 30 seconds</span>
+        <h1>Scan it. Snap it.<br><span class="hl">Sorted!</span></h1>
+        <p class="lede">Something broken? <strong>Point your camera at the QR poster, take a photo, press send.</strong> The right team gets it instantly — and you can see every complaint in one simple list.</p>
+
+        <div class="story" aria-label="How it works in three steps">
+          <div class="story-step s1"><span class="face"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><b>1. Scan</b><span>Camera on the poster</span></div>
+          <span class="story-arrow" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <div class="story-step s2"><span class="face"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg></span><b>2. Snap</b><span>Photo of the problem</span></div>
+          <span class="story-arrow" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <div class="story-step s3"><span class="face"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><b>3. Sorted</b><span>Team fixes it</span></div>
+        </div>
+
+        <div class="hero-cta">
+          <a class="btn primary" href="#demo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Try it now</a>
+          <a class="btn" href="#qr-maker"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg> Make my QR poster</a>
+        </div>
+        <p class="built-with">Built with Microsoft Power Apps + Power Automate + SharePoint — all in the guide below <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></p>
+      </div>
+      <div class="poster" aria-label="Example QR poster">
+        <h3>Something broken here?</h3>
+        <p>Scan me! Take a photo. Done.<br>That's really all you do.</p>
+        <div class="qr-box" id="heroQr"></div>
+        <p class="loc"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> <span>Block A · Floor 2</span> — Washroom</p>
+        <small>The poster already knows where it is — you type nothing.</small>
+      </div>
+    </div>
+
+    <div class="who">
+      <div class="who-card"><span class="face"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><h4>The user does almost nothing</h4>
+        <p>Scans the poster, taps what's broken, adds a photo, presses send. Half a minute, tops.</p>
+        <span class="tool">Power Apps form</span></div>
+      <div class="who-card"><span class="face"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></span><h4>A robot does the boring part</h4>
+        <p>Makes a ticket number, picks the right team, pings them on Teams + email, and chases if nobody starts.</p>
+        <span class="tool">Power Automate flow</span></div>
+      <div class="who-card"><span class="face"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><h4>You see everything</h4>
+        <p>Every complaint, photo, person and status in one list. Tap one, assign it, mark it fixed.</p>
+        <span class="tool">SharePoint backend</span></div>
+    </div>
+  </header>
+
+  <!-- ================= LIVE DEMO ================= -->
+  <section id="demo">
+    <div class="sec-head">
+      <h2>Try it yourself <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></h2>
+      <p>Pretend something is broken. Fill the phone form and press <b>Send it</b> — watch the robot work, then find your complaint in the list. Tap it and try <b>Start work</b> or <b>Mark resolved</b>. That's the whole system!</p>
+    </div>
+
+    <div class="demo-grid">
+      <!-- phone -->
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="app-bar">
+            <div class="row">
+              <div><h3>Report a problem</h3><p>Takes 30 seconds, promise</p></div>
+              <button class="scan-pill" type="button" id="rescanBtn"><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg> Scan another</button>
+            </div>
+          </div>
+
+          <div id="formView">
+            <div class="loc-banner"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> You are here: <b id="scannedLoc">Web App · Login Page</b><br>
+              <span style="font-size:.85rem">The poster told us — nothing to type</span></div>
+            <form class="form" id="complaintForm">
+              <label>1. What error are you facing?
+                <span class="cat-row" id="catRow">
+                  <button type="button" class="cat" data-cat="Login Issue" aria-pressed="true"><span class="face" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-laptop"/></svg></span>Login Issue</button>
+                  <button type="button" class="cat" data-cat="App Crash" aria-pressed="false"><span class="face" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg></span>App Crash</button>
+                  <button type="button" class="cat" data-cat="Slow / Loading" aria-pressed="false"><span class="face" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span>Slow / Loading</button>
+                  <button type="button" class="cat" data-cat="Other Error" aria-pressed="false"><span class="face" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-laptop"/></svg></span>Other Error</button>
+                  <button type="button" class="cat" data-cat="Payment Error" aria-pressed="false"><span class="face" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span>Payment Error</button>
+                  <button type="button" class="cat" data-cat="Data / Sync Error" aria-pressed="false"><span class="face" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span>Data / Sync</button>
+                </span>
+              </label>
+              <label>2. Tell us in one line <span class="hint">(short is fine!)</span>
+                <textarea id="fDesc" required placeholder="e.g. Login failing, showing error 500"></textarea>
+              </label>
+              <label>3. Add a photo <span class="hint">(helps a lot!)</span>
+                <span class="photo-drop" id="photoDrop">
+                  <span class="face" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg></span>
+                  <b>Tap to take a photo</b>
+                  <span>Camera opens on the phone · JPG or PNG</span>
+                  <input type="file" id="fPhoto" accept="image/*" capture="environment">
+                </span>
+              </label>
+              <label>Your name
+                <input type="text" id="fName" required placeholder="e.g. Priya Sharma" autocomplete="name">
+              </label>
+              <label>Mobile <span class="hint">(so we can update you)</span>
+                <input type="tel" id="fPhone" placeholder="e.g. 98765 43210" autocomplete="tel">
+              </label>
+              <label>How urgent is it?
+                <select id="fUrgency">
+                  <option>Normal — fix today</option>
+                  <option>High — blocking work</option>
+                  <option>Low — whenever possible</option>
+                </select>
+              </label>
+              <button class="submit" type="submit" id="submitBtn">Send it <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </form>
+          </div>
+
+          <div class="success" id="successView">
+            <div class="tick" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
+            <h3>Yay, we got it!</h3>
+            <div class="ticket-id" id="successTicket">QC-0000</div>
+            <p id="successMsg">The team has been notified. You'll get an update when work starts and when it's resolved.</p>
+            <p style="margin-top:16px"><button class="btn again" type="button" id="againBtn"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Report another one</button></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- right column: flow run + backend -->
+      <div style="display:grid;gap:24px">
+        <div class="panel" aria-live="polite">
+          <h3><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg> The robot at work</h3>
+          <p class="sub" id="runSub">Sleeping — send a complaint from the phone and watch it wake up. (This robot is the Power Automate flow from Step 4.)</p>
+          <div class="run-steps" id="runSteps"></div>
+        </div>
+
+        <div class="panel">
+          <h3><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Your list — every complaint</h3>
+          <p class="sub">This is your view as the boss. A few sample complaints are already here — tap any one to open it. In the real build this list lives in SharePoint (Step 5).</p>
+          <div class="kpis">
+            <div class="kpi"><b id="kTotal">0</b><span><svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg> All complaints</span></div>
+            <div class="kpi open"><b id="kOpen">0</b><span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg> Still open</span></div>
+            <div class="kpi hot"><b id="kHigh">0</b><span><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg> Urgent</span></div>
+            <div class="kpi done-k"><b id="kDone">0</b><span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Fixed</span></div>
+          </div>
+          <div class="filters">
+            <input type="text" id="searchBox" placeholder="Search a name, place or word…" aria-label="Search complaints">
+            <select id="statusFilter" aria-label="Filter by status">
+              <option value="">Show everything</option>
+              <option>New</option><option>In Progress</option><option>Escalated</option><option>Resolved</option>
+            </select>
+          </div>
+          <div class="rows" id="rows"></div>
+          <div class="detail" id="detail"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QR MAKER ================= -->
+  <section id="qr-maker">
+    <div class="sec-head">
+      <h2>Make your QR poster <svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg></h2>
+      <p>One poster for each spot — washroom, pantry, printer, machine. Each poster secretly carries its location, so every complaint arrives already knowing where it came from.</p>
+    </div>
+    <div class="qr-grid">
+      <div class="panel">
+        <h3>Three easy steps</h3><div class="mini-steps"><span>1 · Paste your app link</span><span>2 · Type the place</span><span>3 · Download &amp; print</span></div>
+        <div class="field-row">
+          <label>Your app link <span class="hint">(Power Apps → your app → Details → Web link)</span>
+            <input type="text" id="qrUrl" value="https://apps.powerapps.com/play/YOUR-APP-ID?tenantId=YOUR-TENANT">
+          </label>
+          <label>Where will this poster hang?
+            <input type="text" id="qrLoc" value="Web App · Login Page">
+          </label>
+          <label>Big words on the poster
+            <input type="text" id="qrHead" value="Something broken here?">
+          </label>
+        </div>
+        <div class="note"><b>The secret:</b> the QR carries this link —
+          <span class="mono" id="qrPreview" style="word-break:break-all"></span><br>
+          The app reads the place from it with <span class="mono">Param("location")</span> (Step 3 shows how), so the user never types it.</div>
+        <div class="hero-cta">
+          <button class="btn primary" type="button" id="dlQr"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Download my QR</button>
+          <button class="btn" type="button" id="copyLink"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> Copy the link</button>
+        </div>
+      </div>
+      <div class="poster" style="transform:none">
+        <h3 id="posterHead">Something broken here?</h3>
+        <p>Scan me! Take a photo. Done.</p>
+        <div class="qr-box" id="makerQr"></div>
+        <p class="loc"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> <span id="posterLoc">Web App · Login Page</span></p>
+        <small>Quick QR · Scan · Snap · Sorted</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BUILD GUIDE ================= -->
+  <section id="guide">
+    <div class="sec-head">
+      <h2>Build it yourself <svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg></h2>
+      <p>Seven friendly steps, about 2–3 hours total. Only normal Microsoft 365 tools — <b>no premium licence needed</b>. Tap a step to open it; copy buttons grab every formula for you.</p>
+    </div>
+
+    <details class="guide" open>
+      <summary><span class="g-num">1</span><span><h3>Make the list that holds everything</h3><p>One SharePoint list = every complaint, photo and status. This is what you check.</p></span><span class="chev">›</span></summary>
+      <div class="g-body">
+        <p>In SharePoint, create a list named <b>QuickQR_Complaints</b> with these columns. Turn on <b>Attachments</b> (List settings → Advanced) so photos can attach to each item, and enable <b>versioning</b> so status changes are auditable.</p>
+        <table>
+          <tr><th>Column</th><th>Type</th><th>Filled by</th></tr>
+          <tr><td><span class="mono">Title</span> (rename label: Description)</td><td>Single line of text</td><td>User</td></tr>
+          <tr><td><span class="mono">TicketID</span></td><td>Single line of text</td><td>Flow (QC-2026-0001)</td></tr>
+          <tr><td><span class="mono">Category</span></td><td>Choice: Login Issue, App Crash, Slow / Loading, Payment Error, Data / Sync Error, Other Error</td><td>User</td></tr>
+          <tr><td><span class="mono">Location</span></td><td>Single line of text</td><td>QR code (auto)</td></tr>
+          <tr><td><span class="mono">ReportedBy</span></td><td>Single line of text</td><td>User</td></tr>
+          <tr><td><span class="mono">ReporterEmail</span></td><td>Single line of text</td><td>App (User().Email)</td></tr>
+          <tr><td><span class="mono">Mobile</span></td><td>Single line of text</td><td>User</td></tr>
+          <tr><td><span class="mono">Urgency</span></td><td>Choice: Low, Normal, High</td><td>User</td></tr>
+          <tr><td><span class="mono">Priority</span></td><td>Choice: P1, P2, P3</td><td>Flow (rule-based)</td></tr>
+          <tr><td><span class="mono">Status</span></td><td>Choice: New, In Progress, Escalated, Resolved</td><td>Flow, then admin</td></tr>
+          <tr><td><span class="mono">AssignedTo</span></td><td>Person or Group</td><td>Flow (by category)</td></tr>
+          <tr><td><span class="mono">Photo</span></td><td>Attachment (or Image column)</td><td>User camera</td></tr>
+          <tr><td><span class="mono">ResolvedOn</span> / <span class="mono">ResolutionNote</span></td><td>Date / Multiple lines</td><td>Admin</td></tr>
+        </table>
+        <p><b>Views to create now</b> (you'll live in these): <b>Open Complaints</b> (Status ≠ Resolved, sorted oldest first), <b>High Priority</b> (Priority = P1), <b>Resolved This Month</b>, and one view per category for each team. Add conditional formatting: Status = New → amber pill, Escalated → red.</p>
+        <div class="note"><b>Dataverse instead?</b> If you have premium licences, a Dataverse table gives you row-level security, model-driven admin app and proper SLA timers for free. The flow logic below is identical — only the connector changes. Start with SharePoint; migrate later if volume grows.</div>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary><span class="g-num">2</span><span><h3>Make the phone form users see</h3><p>A simple Power Apps app with 4 screens — home, form, yay-done, my complaints.</p></span><span class="chev">›</span></summary>
+      <div class="g-body">
+        <p>Create a <b>blank canvas app (phone layout)</b>, connect it to the <b>QuickQR_Complaints</b> list. Screens:</p>
+        <ul>
+          <li><b>scrHome</b> — big “Report a problem” button + a <b>Barcode scanner</b> control, so users already inside the app can scan a poster too. Scanner <span class="mono">OnScan</span> sets the location and navigates to the form.</li>
+          <li><b>scrNew</b> — the form (exactly like the phone demo above): location banner, category buttons, description, <b>Add picture</b> control (opens camera on mobile), name, mobile, urgency, Submit.</li>
+          <li><b>scrSuccess</b> — green tick, ticket ID, “team notified” message, Report another.</li>
+          <li><b>scrMy</b> — gallery of <span class="mono">Filter(QuickQR_Complaints, ReporterEmail = User().Email)</span> so users track their own complaints.</li>
+        </ul>
+        <p><b>App.OnStart</b> — read the location from the QR deep link and default the reporter:</p>
+        <div class="code"><span class="cap">App · OnStart</span><button class="copy" type="button">Copy</button><pre>Set(varLocation, Coalesce(Param("location"), "General"));
+Set(varUser, User());</pre></div>
+        <p><b>Submit button OnSelect</b> — save the complaint, attach the photo, go to success. The photo goes up as an attachment via a small helper flow (Step 4b) because canvas apps can't attach files to SharePoint directly:</p>
+        <div class="code"><span class="cap">btnSubmit · OnSelect</span><button class="copy" type="button">Copy</button><pre>Set(varNewItem,
+  Patch(QuickQR_Complaints, Defaults(QuickQR_Complaints),
+    {
+      Title: txtDescription.Text,
+      Category: {Value: varCategory},
+      Location: varLocation,
+      ReportedBy: txtName.Text,
+      ReporterEmail: varUser.Email,
+      Mobile: txtMobile.Text,
+      Urgency: {Value: drpUrgency.Selected.Value},
+      Status: {Value: "New"}
+    }));
+
+// send photo (base64) to the attachment flow
+If(!IsBlank(imgPhoto.Image),
+  UploadPhotoFlow.Run(varNewItem.ID,
+    Substitute(JSON(imgPhoto.Image, JSONFormat.IncludeBinaryData),
+      """data:image/jpeg;base64,""", "")));
+
+Navigate(scrSuccess, ScreenTransition.Fade);</pre></div>
+        <p>Guard the submit: disable the button until description + name are filled — <span class="mono">DisplayMode = If(IsBlank(txtDescription.Text) || IsBlank(txtName.Text), DisplayMode.Disabled, DisplayMode.Edit)</span>. Show a spinner with <span class="mono">Set(varSubmitting, true)</span> before the Patch so double-taps don't create duplicates.</p>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary><span class="g-num">3</span><span><h3>Print a poster for every spot</h3><p>App link + location inside the QR. Print, stick, done.</p></span><span class="chev">›</span></summary>
+      <div class="g-body">
+        <p>Publish the app, copy its <b>Web link</b> (App details page). Each poster appends its location:</p>
+        <div class="code"><span class="cap">Deep link format</span><button class="copy" type="button">Copy</button><pre>https://apps.powerapps.com/play/&lt;APP-ID&gt;?tenantId=&lt;TENANT-ID&gt;&amp;location=Block%20A%20Floor%202%20Washroom</pre></div>
+        <ul>
+          <li>Use the <b>QR poster maker above</b> — paste the link, type the location, download the PNG, print at A5 or bigger.</li>
+          <li>One poster per spot: each washroom, pantry, meeting room, printer, machine, floor entrance. The more specific the location, the faster the fix.</li>
+          <li>Laminate posters in wet areas. Put the location name in words under the QR too, for anyone who can't scan.</li>
+          <li>Guests without a Microsoft 365 login? Point the QR at a <b>Microsoft Form</b> instead and trigger the same flow from “When a new response is submitted” — everything downstream stays identical.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="guide" open>
+      <summary><span class="g-num">4</span><span><h3>Wake up the robot</h3><p>The Power Automate flow: ticket, right team, alerts, and a chase-up timer.</p></span><span class="chev">›</span></summary>
+      <div class="g-body">
+        <p>Create an <b>automated cloud flow</b> named <b>QuickQR – New Complaint</b>. Build it top to bottom exactly like this diagram — action names are the real ones you'll search for in the designer:</p>
+
+        <div class="flow-diagram">
+          <div class="f-node trigger"><b>When an item is created</b><span class="conn">SharePoint · Trigger</span>
+            <span>Site + list QuickQR_Complaints. Fires the second the user submits.</span></div>
+          <div class="f-arrow"></div>
+          <div class="f-node"><b>Get item</b><span class="conn">SharePoint</span>
+            <span>Re-read the full row (choice fields come through cleanly this way).</span></div>
+          <div class="f-arrow"></div>
+          <div class="f-node"><b>Initialize variable — Priority</b><span class="conn">Variable</span>
+            <span>Type: String. Value = the “Priority from urgency” expression below. Also initialize <span class="mono">AssignedToEmail</span> (String) — the Switch sets it per category.</span></div>
+          <div class="f-arrow"></div>
+          <div class="f-node"><b>Compose — TicketID</b><span class="conn">Data Operation</span>
+            <span><span class="mono">concat('QC-', formatDateTime(utcNow(),'yyyy'), '-', formatNumber(triggerOutputs()?['body/ID'],'0000'))</span> → QC-2026-0042</span></div>
+          <div class="f-arrow"></div>
+          <div class="f-node"><b>Switch — Category → Set variable AssignedToEmail</b><span class="conn">Control</span>
+            <span>Each case sets the variable: Login Issue → IT support · App Crash → dev team · Slow / Loading → performance team · Other Error → helpdesk.</span></div>
+          <div class="f-arrow"></div>
+          <div class="f-node"><b>Update item</b><span class="conn">SharePoint</span>
+            <span>Write back TicketID, Priority, AssignedTo, Status = New. (This update won't re-trigger the flow — trigger is “created” only.)</span></div>
+          <div class="f-arrow"></div>
+          <p class="branch-label">— parallel branch: notify everyone at once —</p>
+          <div class="branch">
+            <div class="f-node"><b>Post adaptive card</b><span class="conn">Microsoft Teams</span>
+              <span>To the facilities channel: ticket, photo, location, category, “Open in SharePoint” button.</span></div>
+            <div class="f-node"><b>Send an email (V2)</b><span class="conn">Outlook</span>
+              <span>To assignee with details + link. Second email to reporter: “We got it — QC-2026-0042”.</span></div>
+          </div>
+          <div class="f-arrow"></div>
+          <div class="f-node"><b>Delay until — SLA checkpoint</b><span class="conn">Schedule</span>
+            <span>P1: 2 hours · P2: 8 hours · P3: 48 hours. Then re-check the item.</span></div>
+          <div class="f-arrow"></div>
+          <div class="f-node"><b>Condition — still New?</b><span class="conn">Control</span>
+            <span>If yes: set Status = Escalated, email the manager + re-post to Teams. If already In Progress/Resolved: do nothing, flow ends.</span></div>
+        </div>
+
+        <p style="margin-top:18px"><b>Expressions you'll paste</b> (use the Expression tab in dynamic content):</p>
+        <div class="code"><span class="cap">Ticket ID</span><button class="copy" type="button">Copy</button><pre>concat('QC-', formatDateTime(utcNow(), 'yyyy'), '-', formatNumber(triggerOutputs()?['body/ID'], '0000'))</pre></div>
+        <div class="code"><span class="cap">Priority variable — Initialize variable value</span><button class="copy" type="button">Copy</button><pre>if(equals(outputs('Get_item')?['body/Urgency/Value'], 'High'), 'P1',
+  if(equals(outputs('Get_item')?['body/Urgency/Value'], 'Low'), 'P3', 'P2'))</pre></div>
+        <div class="code"><span class="cap">SLA delay-until timestamp (P1 = +2h)</span><button class="copy" type="button">Copy</button><pre>addHours(utcNow(), if(equals(variables('Priority'), 'P1'), 2,
+  if(equals(variables('Priority'), 'P2'), 8, 48)))</pre></div>
+
+        <p><b>Flow 4b — photo attachment helper</b> (called from the app): trigger <b>Power Apps (V2)</b> with inputs <span class="mono">ItemID</span> + <span class="mono">PhotoBase64</span> → action <b>Add attachment</b> (SharePoint) with file content <span class="mono">base64ToBinary(triggerBody()['text_1'])</span>, file name <span class="mono">complaint.jpg</span>. Add this flow to the app via Power Automate pane → Add flow.</p>
+
+        <p><b>Flow 4c — status updates to the user:</b> trigger <b>When an item is modified</b> → condition <span class="mono">Status = Resolved</span> and <span class="mono">ResolvedOn is empty</span> → stamp ResolvedOn, email the reporter “Your complaint QC-… is resolved” with the resolution note. The empty-check stops the flow looping on its own update.</p>
+
+        <p><b>Flow 4d — daily digest (optional, managers love it):</b> <b>Recurrence</b> 9 AM weekdays → <b>Get items</b> with filter <span class="mono">Status ne 'Resolved'</span> → build an HTML table → email you the open list, oldest first.</p>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary><span class="g-num">5</span><span><h3>Your view — checking everything</h3><p>Quick looks in SharePoint, daily work in an admin screen, trends in Power BI.</p></span><span class="chev">›</span></summary>
+      <div class="g-body">
+        <div class="two-col">
+          <div class="mini-card"><h4>Quick check — SharePoint</h4>
+            <p>Open the list → <b>Open Complaints</b> view. Click any row to see the photo attachment, reporter, mobile, location and full history (versioning shows every status change and who made it).</p></div>
+          <div class="mini-card"><h4>Daily work — admin screen</h4>
+            <p>Add <b>scrAdmin</b> to the same app, visible only if <span class="mono">User().Email</span> is in an Admins list. Gallery with status filter chips + search, tap a complaint → photo, assign dropdown, status buttons, resolution note, Save (Patch).</p></div>
+          <div class="mini-card"><h4>Trends — Power BI</h4>
+            <p>Connect Power BI to the SharePoint list: complaints by category, by location (which washroom keeps breaking?), average resolution time, open ageing. Refreshes automatically.</p></div>
+          <div class="mini-card"><h4>Who can see what</h4>
+            <p>List permissions: all staff = <b>Add items only</b> (they can't browse others' complaints), assignees = Contribute, you = Full control. Reporters track their own via scrMy.</p></div>
+        </div>
+        <p style="margin-top:14px">Admin gallery filter formula (status chips + search box):</p>
+        <div class="code"><span class="cap">galAdmin · Items</span><button class="copy" type="button">Copy</button><pre>SortByColumns(
+  Filter(QuickQR_Complaints,
+    (varStatusFilter = "All" || Status.Value = varStatusFilter) &&
+    (IsBlank(txtSearch.Text) ||
+      StartsWith(TicketID, txtSearch.Text) ||
+      StartsWith(ReportedBy, txtSearch.Text) ||
+      StartsWith(Location, txtSearch.Text))),
+  "Created", SortOrder.Descending)</pre></div>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary><span class="g-num">6</span><span><h3>Test it like a real user</h3><p>Ten minutes of testing saves a week of chaos.</p></span><span class="chev">›</span></summary>
+      <div class="g-body">
+        <ul class="check-list">
+          <li><span class="box"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Scan a printed poster with your phone camera — app opens with the <b>right location</b> pre-filled.</span></li>
+          <li><span class="box"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Submit with a photo — item appears in SharePoint with the <b>attachment</b>, TicketID, priority and assignee filled by the flow.</span></li>
+          <li><span class="box"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Teams card + both emails arrive (assignee and reporter confirmation).</span></li>
+          <li><span class="box"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Submit one complaint per category — each lands with the <b>correct team</b>.</span></li>
+          <li><span class="box"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Mark it Resolved in the backend — reporter gets the resolution email, ResolvedOn is stamped.</span></li>
+          <li><span class="box"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Temporarily set SLA delay to 2 minutes, leave a complaint as New — it <b>escalates</b> and the manager is emailed. Set it back.</span></li>
+          <li><span class="box"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Check flow run history — every run green, no failed actions. Turn on <b>failure alerts</b> (flow → … → Send failure email).</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary><span class="g-num">7</span><span><h3>Go live, then level up</h3><p>Start with a few posters, then add the fun upgrades.</p></span><span class="chev">›</span></summary>
+      <div class="g-body">
+        <ul>
+          <li><b>Rollout:</b> start with 5–10 posters in one block for a week. Watch the backend daily, fix category/assignee gaps, then print for every location. Announce on Teams with a photo of a poster — “scan, snap, sorted”.</li>
+          <li><b>AI Builder (premium):</b> run the photo through image classification / object detection to auto-suggest category, or OCR a machine's asset tag into the ticket.</li>
+          <li><b>Duplicate guard:</b> before creating, flow checks for an open complaint at the same location + category in the last 24h — if found, notify the reporter “already reported as QC-…” instead of a new ticket.</li>
+          <li><b>Approvals:</b> for costly repairs, add <b>Start and wait for an approval</b> before assigning — manager approves in Teams.</li>
+          <li><b>WhatsApp/SMS updates:</b> swap the reporter email for a Twilio / WhatsApp connector message using the mobile number captured in the form.</li>
+          <li><b>Solution packaging:</b> put app + flows + list references in a Power Platform <b>solution</b> so you can export and redeploy to another site/tenant in minutes — great portfolio piece.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <span><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg> <b style="color:var(--ink)">Quick QR</b> · Scan it. Snap it. Sorted!</span>
+    <span>Power Apps + Power Automate + SharePoint · no premium licence needed</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var toastTimer;
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+  }
+
+  /* ---------- QR codes ---------- */
+  function deepLink(){
+    var base = $("qrUrl").value.trim();
+    var loc = $("qrLoc").value.trim();
+    var sep = base.indexOf("?") === -1 ? "?" : "&";
+    return base + sep + "location=" + encodeURIComponent(loc);
+  }
+  function drawQr(el, text){
+    el.innerHTML = "";
+    if (window.QRCode) {
+      new QRCode(el, { text: text, width: 332, height: 332, correctLevel: QRCode.CorrectLevel.M });
+    } else {
+      el.innerHTML = '<span style="color:#DE3E3E;font-size:.85rem;padding:10px">QR library did not load — check connection and refresh.</span>';
+    }
+  }
+  function refreshMaker(){
+    var link = deepLink();
+    drawQr($("makerQr"), link);
+    $("posterLoc").textContent = $("qrLoc").value;
+    $("posterHead").textContent = $("qrHead").value;
+    $("qrPreview").textContent = link;
+  }
+  ["qrUrl","qrLoc","qrHead"].forEach(function(id){
+    $(id).addEventListener("input", refreshMaker);
+  });
+  drawQr($("heroQr"), "https://apps.powerapps.com/play/YOUR-APP-ID?location=" + encodeURIComponent("Block A Floor 2 Washroom"));
+  refreshMaker();
+
+  $("dlQr").addEventListener("click", function(){
+    var img = $("makerQr").querySelector("img");
+    var canvas = $("makerQr").querySelector("canvas");
+    var src = img && img.src ? img.src : (canvas ? canvas.toDataURL("image/png") : null);
+    if (!src) { toast("QR not ready yet — try again in a second."); return; }
+    var a = document.createElement("a");
+    a.href = src;
+    a.download = "quick-qr-" + ($("qrLoc").value.trim().replace(/[^a-z0-9]+/gi,"-").toLowerCase() || "poster") + ".png";
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("QR downloaded — print it and stick it at the location.");
+  });
+  $("copyLink").addEventListener("click", function(){
+    copyText(deepLink(), "Deep link copied.");
+  });
+
+  /* ---------- copy buttons ---------- */
+  function copyText(text, msg){
+    function done(){ toast(msg); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ toast("Copy failed — select the text manually."); }
+      ta.remove();
+    }
+  }
+  document.querySelectorAll(".code .copy").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var pre = btn.parentElement.querySelector("pre");
+      copyText(pre.textContent, "Copied — paste it into Power Apps / Power Automate.");
+      btn.textContent = "Copied";
+      setTimeout(function(){ btn.textContent = "Copy"; }, 1800);
+    });
+  });
+
+  /* ---------- demo data + backend ---------- */
+  var TEAMS = {
+    "Login Issue": "IT Support Team",
+    "App Crash": "Dev Team",
+    "Slow / Loading": "Performance Team",
+    "IT / Asset": "IT Helpdesk",
+    "Civil": "Ramesh K. (Facilities)",
+    "Other": "Facilities Desk"
+  };
+  var seq = 1042;
+  var complaints = [
+    { id:"QC-2026-1041", cat:"App Crash", desc:"App crashes on opening dashboard", loc:"Mobile App · Home Screen",
+      by:"Kavya Reddy", mobile:"98490 11223", urgency:"Normal", priority:"P2", status:"In Progress",
+      assigned:TEAMS["App Crash"], when:"Today, 9:12 AM", photo:null },
+    { id:"QC-2026-1040", cat:"Login Issue", desc:"Cannot login, OTP not coming", loc:"Web App · Login Page",
+      by:"Mohd. Imran", mobile:"90001 44556", urgency:"High", priority:"P1", status:"New",
+      assigned:TEAMS["Login Issue"], when:"Today, 8:47 AM", photo:null },
+    { id:"QC-2026-1039", cat:"IT / Asset", desc:"Copier on floor 2 showing paper jam error repeatedly", loc:"Block A · Floor 2 — Copy bay",
+      by:"Sneha Patil", mobile:"97030 77889", urgency:"Normal", priority:"P2", status:"Escalated",
+      assigned:TEAMS["IT / Asset"], when:"Yesterday, 4:20 PM", photo:null },
+    { id:"QC-2026-1038", cat:"Slow / Loading", desc:"Page loading very slow after update", loc:"Web App · Dashboard",
+      by:"Arun Verma", mobile:"93980 22110", urgency:"Normal", priority:"P2", status:"Resolved",
+      assigned:TEAMS["Slow / Loading"], when:"Yesterday, 11:05 AM", photo:null }
+  ];
+  var selectedId = null;
+
+  var camSvg = '<svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>';
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function statusClass(s){ return "s-" + s.replace(/\s+/g,""); }
+
+  function renderBackend(){
+    $("kTotal").textContent = complaints.length;
+    $("kOpen").textContent = complaints.filter(function(c){ return c.status!=="Resolved"; }).length;
+    $("kHigh").textContent = complaints.filter(function(c){ return c.priority==="P1" && c.status!=="Resolved"; }).length;
+    $("kDone").textContent = complaints.filter(function(c){ return c.status==="Resolved"; }).length;
+
+    var q = $("searchBox").value.trim().toLowerCase();
+    var sf = $("statusFilter").value;
+    var list = complaints.filter(function(c){
+      if (sf && c.status !== sf) return false;
+      if (!q) return true;
+      return (c.id+" "+c.by+" "+c.loc+" "+c.desc+" "+c.cat).toLowerCase().indexOf(q) !== -1;
+    });
+    var rows = $("rows");
+    if (!list.length) {
+      rows.innerHTML = '<div class="empty">Nothing matches that. Try a different search.</div>';
+    } else {
+      rows.innerHTML = list.map(function(c){
+        var thumb = c.photo
+          ? '<img class="thumb" src="' + c.photo + '" alt="Complaint photo for ' + esc(c.id) + '">'
+          : '<span class="thumb" aria-hidden="true">' + camSvg + '</span>';
+        return '<button type="button" class="row-card' + (c.id===selectedId?" sel":"") + '" data-id="' + esc(c.id) + '">'
+          + thumb
+          + '<span><b>' + esc(c.desc) + '</b>'
+          + '<span class="meta">' + esc(c.id) + ' · ' + esc(c.cat) + ' · ' + esc(c.loc) + '<br>'
+          + 'By ' + esc(c.by) + ' · ' + esc(c.when) + ' · ' + esc(c.priority) + ' → ' + esc(c.assigned) + '</span></span>'
+          + '<span class="status ' + statusClass(c.status) + '">' + esc(c.status) + '</span>'
+          + '</button>';
+      }).join("");
+      rows.querySelectorAll(".row-card").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          selectedId = btn.getAttribute("data-id");
+          renderBackend(); renderDetail();
+        });
+      });
+    }
+    renderDetail();
+  }
+
+  function renderDetail(){
+    var box = $("detail");
+    var c = complaints.filter(function(x){ return x.id === selectedId; })[0];
+    if (!c) { box.className = "detail"; box.innerHTML = ""; return; }
+    var photo = c.photo
+      ? '<img class="big" src="' + c.photo + '" alt="Complaint photo for ' + esc(c.id) + '">'
+      : '<div class="no-photo" aria-label="No photo attached">' + camSvg + '</div>';
+    var teamOptions = Object.keys(TEAMS).map(function(k){ return TEAMS[k]; })
+      .filter(function(v,i,a){ return a.indexOf(v)===i; })
+      .map(function(t){ return '<option' + (t===c.assigned?" selected":"") + '>' + esc(t) + '</option>'; }).join("");
+    box.className = "detail show";
+    box.innerHTML =
+      '<div class="detail-grid">' + photo +
+      '<dl class="kv">'
+      + '<dt>Ticket</dt><dd class="mono">' + esc(c.id) + '</dd>'
+      + '<dt>Complaint</dt><dd>' + esc(c.desc) + '</dd>'
+      + '<dt>Location</dt><dd>' + esc(c.loc) + '</dd>'
+      + '<dt>Reported by</dt><dd>' + esc(c.by) + (c.mobile ? ' · ' + esc(c.mobile) : '') + '</dd>'
+      + '<dt>Category</dt><dd>' + esc(c.cat) + ' · Urgency ' + esc(c.urgency) + ' · ' + esc(c.priority) + '</dd>'
+      + '<dt>Status</dt><dd><span class="status ' + statusClass(c.status) + '">' + esc(c.status) + '</span></dd>'
+      + '<dt>Assigned to</dt><dd>' + esc(c.assigned) + '</dd>'
+      + '<dt>Submitted</dt><dd>' + esc(c.when) + '</dd>'
+      + '</dl></div>'
+      + '<div class="detail-actions">'
+      + '<select id="assignSel" aria-label="Reassign to">' + teamOptions + '</select>'
+      + '<button type="button" class="act" data-act="In Progress"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Start work</button>'
+      + '<button type="button" class="act warn" data-act="Escalated"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg> Escalate</button>'
+      + '<button type="button" class="act go" data-act="Resolved"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Mark fixed</button>'
+      + '</div>';
+    $("assignSel").addEventListener("change", function(e){
+      c.assigned = e.target.value;
+      toast(c.id + " reassigned to " + c.assigned + " — Teams card updated.");
+      renderBackend();
+    });
+    box.querySelectorAll("[data-act]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        c.status = btn.getAttribute("data-act");
+        if (c.status === "Resolved") toast(c.id + " resolved — confirmation emailed to " + c.by + ".");
+        else if (c.status === "Escalated") toast(c.id + " escalated — manager notified in Teams + email.");
+        else toast(c.id + " is now In Progress — " + c.by + " notified.");
+        renderBackend();
+      });
+    });
+  }
+  $("searchBox").addEventListener("input", renderBackend);
+  $("statusFilter").addEventListener("change", renderBackend);
+  renderBackend();
+
+  /* ---------- flow run animation ---------- */
+  var RUN_STEPS = [
+    ["New complaint arrived", "Someone just pressed Send", "SharePoint"],
+    ["Ticket number made", "Like QC-2026-1043, plus how urgent it is", "Power Automate"],
+    ["Right team picked", "Login → IT Support · Crash → Dev Team · …", "Power Automate"],
+    ["Saved to your list", "Ticket, team and status written down", "SharePoint"],
+    ["Team pinged, user thanked", "Teams + email to the team, \u201cwe got it!\u201d to the user", "Teams · Outlook"],
+    ["Chase-up timer set", "Nobody starts in time? The boss gets a ping", "Power Automate"]
+  ];
+  function renderRun(activeIdx, doneUpTo){
+    $("runSteps").innerHTML = RUN_STEPS.map(function(s, i){
+      var cls = i <= doneUpTo ? "done" : (i === activeIdx ? "running" : "");
+      var mark = i <= doneUpTo ? '<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>' : (i + 1);
+      return '<div class="run-step ' + cls + '"><span class="ico">' + mark + '</span>'
+        + '<span><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></span>'
+        + '<span class="tag">' + esc(s[2]) + '</span></div>';
+    }).join("");
+  }
+  renderRun(-1, -1);
+
+  /* ---------- phone form ---------- */
+  var category = "Login Issue";
+  var photoData = null;
+  var locations = [
+    "Web App · Login Page",
+    "Block A · Floor 3 — Pantry",
+    "Block B · Floor 1 — Workstations",
+    "Block B · Floor 4 — Meeting Room 4.2",
+    "Gate 1 — Security cabin"
+  ];
+  var locIdx = 0;
+  $("rescanBtn").addEventListener("click", function(){
+    locIdx = (locIdx + 1) % locations.length;
+    $("scannedLoc").textContent = locations[locIdx];
+    toast("New poster scanned: " + locations[locIdx]);
+  });
+  $("catRow").querySelectorAll(".cat").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      category = btn.getAttribute("data-cat");
+      $("catRow").querySelectorAll(".cat").forEach(function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+    });
+  });
+  $("photoDrop").addEventListener("click", function(e){
+    if (e.target.id !== "fPhoto") $("fPhoto").click();
+  });
+  function bindPhotoInput(){
+    var input = $("fPhoto");
+    if (!input || input.dataset.bound) return;
+    input.dataset.bound = "1";
+    input.addEventListener("change", function(e){
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(){
+        photoData = reader.result;
+        var drop = $("photoDrop");
+        drop.innerHTML = '<img src="' + photoData + '" alt="Your complaint photo">'
+          + '<b>Photo attached</b><span>Tap to change it</span>'
+          + '<input type="file" id="fPhoto" accept="image/*" capture="environment">';
+        bindPhotoInput();
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  bindPhotoInput();
+
+  $("complaintForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var desc = $("fDesc").value.trim();
+    var name = $("fName").value.trim();
+    if (!desc || !name) { toast("Oops — add one line about the problem and your name"); return; }
+    var urgencyRaw = $("fUrgency").value;
+    var urgency = urgencyRaw.indexOf("High") === 0 ? "High" : (urgencyRaw.indexOf("Low") === 0 ? "Low" : "Normal");
+    var priority = urgency === "High" ? "P1" : (urgency === "Low" ? "P3" : "P2");
+    seq += 1;
+    var ticket = "QC-2026-" + seq;
+    var c = {
+      id: ticket, cat: category, desc: desc, loc: locations[locIdx],
+      by: name, mobile: $("fPhone").value.trim(), urgency: urgency, priority: priority,
+      status: "New", assigned: TEAMS[category] || TEAMS["Other"],
+      when: "Just now", photo: photoData
+    };
+    $("submitBtn").disabled = true;
+    $("submitBtn").textContent = "Sending…";
+    $("runSub").textContent = "Robot is on it for " + ticket + " — watch each job finish:";
+    renderRun(0, -1);
+
+    var i = 0;
+    var timer = setInterval(function(){
+      renderRun(i + 1, i);
+      i += 1;
+      if (i >= RUN_STEPS.length) {
+        clearInterval(timer);
+        renderRun(-1, RUN_STEPS.length - 1);
+        $("runSub").textContent = "All done for " + ticket + " · " + c.assigned + " has it · chase-up timer is on.";
+        complaints.unshift(c);
+        selectedId = ticket;
+        $("statusFilter").value = "";
+        $("searchBox").value = "";
+        renderBackend();
+        $("formView").style.display = "none";
+        $("successTicket").textContent = ticket;
+        $("successMsg").textContent = c.assigned + " has been pinged on Teams and email. "
+          + "You'll get an update when work starts and when it's fixed. Peek at your list — it's already there.";
+        $("successView").classList.add("show");
+        burstConfetti();
+        toast(ticket + " just landed in your list below!");
+        document.querySelector(".panel").scrollIntoView({ behavior:"smooth", block:"nearest" });
+      }
+    }, 620);
+  });
+
+  function burstConfetti(){
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = $("successView");
+    var colors = ["#39B1D1","#D6FB61","#F6850C","#DE3E3E","#ffffff"];
+    for (var i = 0; i < 36; i++) {
+      var bit = document.createElement("span");
+      bit.className = "confetti";
+      bit.style.left = (Math.random() * 96) + "%";
+      bit.style.background = colors[i % colors.length];
+      bit.style.animationDelay = (Math.random() * 0.35) + "s";
+      if (i % 3 === 0) bit.style.borderRadius = "50%";
+      box.appendChild(bit);
+      (function(el){ setTimeout(function(){ el.remove(); }, 2600); })(bit);
+    }
+  }
+
+  $("againBtn").addEventListener("click", function(){
+    $("successView").classList.remove("show");
+    $("formView").style.display = "";
+    $("complaintForm").reset();
+    photoData = null;
+    $("submitBtn").disabled = false;
+    $("submitBtn").innerHTML = "Send it <svg class='ic' aria-hidden='true'><use href='#i-arrow'/></svg>";
+    var drop = $("photoDrop");
+    drop.innerHTML = '<span class="face" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg></span><b>Tap to take a photo</b><span>Camera opens on the phone · JPG or PNG</span>'
+      + '<input type="file" id="fPhoto" accept="image/*" capture="environment">';
+    bindPhotoInput();
+    renderRun(-1, -1);
+    $("runSub").textContent = "Sleeping — send a complaint from the phone and watch it wake up. (This robot is the Power Automate flow from Step 4.)";
+  });
+})();
+</script>
+<style>
+.helpdesk{max-width:1200px;margin:40px auto;padding:20px;font-family:Inter,system-ui,sans-serif;color:#111}
+.helpdesk h2{font-size:42px;margin:0 0 8px}.helpdesk .sub{color:#555;margin-bottom:20px}
+.inbox{display:grid;grid-template-columns:220px 280px 1fr 260px;background:#fff;border:1px solid #e5e5e5;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.08);min-height:520px}
+.inbox>div{border-right:1px solid #eee;padding:16px}.inbox h4{margin:0 0 14px}
+.nav div,.tix div{padding:9px 10px;border-radius:10px;margin:4px 0}.nav .on,.tix .on{background:#eef2ff}
+.badge{float:right;background:#eef2ff;color:#3457d5;border-radius:20px;padding:2px 9px;font-size:12px}
+.msg{max-width:75%;padding:12px 14px;border-radius:16px;margin:10px 0;background:#f3f4f6}.msg.me{margin-left:auto;background:#dbeafe}
+.chatbox{position:fixed;right:22px;bottom:22px;width:360px;max-width:92vw;background:#111;color:#fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);z-index:999;font-family:Inter,system-ui,sans-serif}
+.chatbox header{padding:14px 16px;font-weight:700;display:flex;justify-content:space-between}
+.chatlog{height:300px;overflow:auto;padding:14px}.bubble{background:#262626;padding:12px;border-radius:16px;margin:8px 0}.bubble.user{background:#3457d5;margin-left:60px}
+.chips{padding:0 14px 10px}.chips button{margin:3px;border:1px solid #444;background:#1c1c1c;color:#fff;border-radius:20px;padding:7px 10px;cursor:pointer}
+.chatrow{display:flex;gap:8px;padding:12px}.chatrow input{flex:1;border-radius:12px;border:1px solid #333;background:#1c1c1c;color:#fff;padding:11px}.chatrow button{background:#fff;border:0;border-radius:12px;padding:0 16px;cursor:pointer}
+.flow{display:flex;gap:18px;overflow:auto;padding:24px;background:#f6f6f4;background-image:radial-gradient(#ddd 1px,transparent 1px);background-size:18px 18px;border-radius:18px}
+.node{min-width:260px;background:#fff;border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.node .step{background:#f3f4f6;border-radius:10px;padding:12px;margin:10px 0}.press{background:#eef2ff;color:#3457d5;border-radius:8px;padding:8px;margin:6px 0}
+@media(max-width:900px){.inbox{grid-template-columns:1fr}.inbox>div{border-bottom:1px solid #eee}}
+</style>
+<style>
+.ref{max-width:1240px;margin:44px auto;padding:0 18px;font-family:Inter,system-ui,sans-serif;color:#111}
+.meet{display:grid;grid-template-columns:1fr 420px;gap:36px;background:linear-gradient(120deg,#fff5f5,#ffdfe3);border-radius:24px;padding:42px}
+.meet h2{font-size:64px;margin:8px 0;font-weight:500}.pill2{display:inline-block;border:1px solid #ccc;background:#fff;border-radius:30px;padding:9px 16px;margin:5px}
+.ask{border-top:1px solid #ddd;padding:16px 0;display:flex;justify-content:space-between}
+.links{background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:20px;margin-top:22px}
+.linkrow{display:flex;justify-content:space-between;align-items:center;border:1px solid #eee;border-radius:12px;padding:13px 16px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.avatar{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:700;margin-right:10px}
+.openb{background:#eef2ff;color:#3457d5;border-radius:20px;padding:4px 12px}
+.actions{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:14px;max-width:520px;margin-top:22px;box-shadow:0 18px 40px rgba(0,0,0,.10)}
+.actions div{padding:11px;border-radius:10px}.actions div:hover{background:#f3f4f6}
+@media(max-width:900px){.meet{grid-template-columns:1fr}.meet h2{font-size:42px}}
+</style>
+<section class="ref" id="dashboard-reference">
+<div class="meet"><div><small>■ LIVE DEMO</small><h2>Meet Quick QR Assistant</h2><p>Pick a channel, then ask anything to see how it handles a real support conversation.</p>
+<p><b>CHANNEL</b><br><span class="pill2">Chat</span><span class="pill2">WhatsApp</span><span class="pill2">Email</span><span class="pill2">QR Code</span></p>
+<p><b>ERROR TYPE</b><br><span class="pill2">Login Issue</span><span class="pill2">App Crash</span><span class="pill2">Payment Error</span><span class="pill2">Slow / Loading</span><span class="pill2">Data / Sync</span></p>
+<p><b>TRY ASKING</b></p><div class="ask"><span>“I cannot login”</span><span>→</span></div><div class="ask"><span>“App is crashing”</span><span>→</span></div><div class="ask"><span>“I've forgotten my password”</span><span>→</span></div><div class="ask"><span>“Track my ticket”</span><span>→</span></div></div>
+<div style="background:#111;color:#fff;border-radius:20px;padding:20px"><b>Quick QR Assistant</b><div class="bubble" style="margin-top:16px">Hi! I'm your AI support agent. Tell me your product/software error and I'll help resolve it or raise a ticket to the right team.</div><div class="bubble user">Can I track my ticket?</div><div class="bubble">Yes — Open → In Progress → Resolved / Completed. I'll update you here.</div><p style="color:#aaa">Ask a question...</p></div></div>
+<div class="links"><h3>LINKS <span class="openb" style="float:right">5</span></h3><p><b>5 Customer reports</b></p>
+<div class="linkrow"><span><span class="avatar" style="background:#f5b301">J</span>James</span><span class="openb">Open</span></div>
+<div class="linkrow"><span><span class="avatar" style="background:#12b5a5">E</span>Erin · PaySphere</span><span class="openb">Open</span></div>
+<div class="linkrow"><span><span class="avatar" style="background:#8b8cf9">M</span>Maria · Huna</span><span class="openb">Open</span></div>
+<div class="linkrow"><span><span class="avatar" style="background:#f5b301">J</span>Juan · FirstOrder</span><span class="openb">Open</span></div>
+<div class="linkrow"><span><span class="avatar" style="background:#e88">S</span>Steff · FlowFX</span><span class="openb">Open</span></div>
+<button>See all</button> <button>Reply all</button><p>↗ Side conversations <span style="float:right">+</span></p></div>
+<div class="actions"><input placeholder="Search actions" style="width:100%;padding:12px;border:0;border-bottom:1px solid #eee"><div>Compose a reply</div><div>Compose a note</div><div>Use macro</div><div>Ask AI Copilot</div><div>Compose</div><div>Browse Knowledge</div><div>Insert emoji</div></div>
+</section>
+<section class="helpdesk" id="helpdesk">
+<h2>Help Desk Inbox</h2><p class="sub">All user error tickets in one place — chat, email, WhatsApp and QR. Track priority, emergency, in-progress and resolved.</p>
+<div class="inbox">
+<div class="nav"><h4>Inbox</h4><div class="on">Your Inbox <span class="badge">7</span></div><div>Mentions <span class="badge">5</span></div><div>Unassigned <span class="badge">8</span></div><div>Dashboard</div><h4>Teams</h4><div>IT Support</div><div>Dev Team</div><div>Performance</div><h4>Views</h4><div>Emergency</div><div>Waiting premium</div><div>Social queries</div></div>
+<div class="tix"><h4>6 Open · Newest</h4><div class="on"><b>Michael</b><br>API implementation issue…</div><div><b>Erin · PaySphere</b><br>Login issue <span class="badge">Open</span></div><div><b>Maria · Huna</b><br>App crash <span class="badge">Open</span></div><div><b>Juan · FirstOrder</b><br>Payment error <span class="badge">Open</span></div><div><b>Steff · FlowFX</b><br>Slow loading <span class="badge">Open</span></div></div>
+<div><h4>Michael — Issue with the API</h4><div class="msg">Hi there, I've been having some issues with the API implementation, and was wondering if you could help me.</div><div class="msg me">Hi Michael! Yes of course, happy to help you with this. Which error are you seeing?</div><div class="msg">It shows error 500 on login.</div><div class="msg me">Thanks — ticket created, priority High, assigned to Dev Team. We'll update you here.</div><p><button>Reply</button> <button>Use macro</button> <button>Ask AI Copilot</button></p></div>
+<div><h4>Details</h4><p>Assignee: Ellen Edwards<br>Team: FastTrack<br>Priority: <b>High</b><br>Status: In Progress<br>Ticket: #139018</p><h4>Links</h4><p>5 Customer reports<br>Tracker ticket +<br>Back-office tickets +<br>Side conversations +</p></div>
+</div>
+<h2 style="margin-top:44px">Support Workflow</h2><p class="sub">Power Automate workflow like a call/chat flow: welcome → choose support or sales → route, hold, ask, resolve.</p>
+<div class="flow">
+<div class="node"><small>START</small><h3>When a user raises a ticket / calls</h3><p>Audience: Users</p></div>
+<div class="node"><h3>A. Welcome</h3><div class="step">Thanks for contacting support. Please choose an option:</div><div class="press">Talk to support <b>PRESS 1</b></div><div class="press">For sales inquiries <b>PRESS 2</b></div><p>+ Add step</p></div>
+<div class="node"><h3>A. Support</h3><div class="step">Hold and route to support team</div><div class="step">If emergency → escalate priority</div><div class="step">Ask for error details / screenshot</div><div class="step">Create ticket in SharePoint, notify team</div></div>
+<div class="node"><h3>B. Sales</h3><div class="step">Hold and route to sales</div><div class="step">Ask requirement</div><div class="step">Create lead / ticket</div></div>
+</div>
+</section>
+<div class="chatbox" id="chatbot"><header><span>Quick QR Assistant</span><button onclick="document.getElementById('chatbot').style.display='none'" style="background:none;border:0;color:#fff">×</button></header>
+<div class="chatlog" id="chatlog"><div class="bubble">Hi! I'm your support assistant. Tell me your error — login, app crash, payment, slow loading — and I'll help or raise a ticket for you.</div></div>
+<div class="chips"><button onclick="askBot('I cannot login')">I cannot login</button><button onclick="askBot('App is crashing')">App is crashing</button><button onclick="askBot('Payment failed')">Payment failed</button><button onclick="askBot('Track my ticket')">Track my ticket</button></div>
+<div class="chatrow"><input id="chatinput" placeholder="Ask a question..." onkeydown="if(event.key==='Enter')sendBot()"><button onclick="sendBot()">↑</button></div></div>
+<script>
+function addBubble(t,u){var d=document.createElement('div');d.className='bubble'+(u?' user':'');d.textContent=t;document.getElementById('chatlog').appendChild(d);document.getElementById('chatlog').scrollTop=99999}
+function botReply(q){q=q.toLowerCase();if(q.includes('login')||q.includes('password'))return 'Try reset password from login page. If OTP is not coming, I have raised a Login Issue ticket — priority High, assigned to IT Support. Ticket #QC-2026-1042, status: In Progress.';if(q.includes('crash'))return 'Sorry about that. Please share a screenshot. I raised an App Crash ticket for the Dev Team, priority Emergency if it blocks work.';if(q.includes('payment'))return 'Payment errors are checked first. Ticket raised for Payment Team — do not pay again until we confirm status.';if(q.includes('track'))return 'Your latest ticket is In Progress. You will get an update when it is Resolved / Completed.';if(q.includes('slow'))return 'Slow loading noted. Ticket raised for Performance Team. Try clearing cache meanwhile.';return 'Got it. I have raised a ticket for this error and assigned it by priority. Our team will reply here. Ticket status: Open.'}
+function askBot(q){addBubble(q,1);setTimeout(function(){addBubble(botReply(q))},500)}
+function sendBot(){var i=document.getElementById('chatinput');if(!i.value.trim())return;askBot(i.value);i.value=''}
+</script>
+</body>
+</html>
